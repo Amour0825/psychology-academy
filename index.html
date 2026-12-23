@@ -5,318 +5,687 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#171515">
-<title>Psychology Academy</title>
+<title>Psychology Academy — Personal University</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --bg:#171515; --panel:#211e1d; --panel2:#292423;
-  --text:#eee7dc; --muted:#a99d91; --gold:#bd9b65;
-  --wine:#743d46; --line:#403735; --green:#84977b;
+:root{
+--bg:#171515;--panel:#211e1d;--panel2:#292423;
+--text:#eee7dc;--muted:#a99d91;--gold:#bd9b65;
+--wine:#743d46;--line:#403735;--green:#84977b;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7}
-button,input{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.75}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:#171515ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{max-width:1200px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-family:'Playfair Display',serif;font-size:23px;color:var(--gold);letter-spacing:.5px}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:13px}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:#171515ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1250px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:'Playfair Display',serif;font-size:23px;color:var(--gold)}
+nav{display:flex;gap:19px;flex-wrap:wrap}
+nav a{font-size:12px;color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--gold)}
-.hero{min-height:440px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#171515 5%,#171515e8 50%,#17151580),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero-inner{max-width:1200px;width:100%;margin:auto;padding:80px 24px}
-.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.2}
-h1{font-size:clamp(42px,7vw,76px);max-width:720px;margin:20px 0}
+.hero{min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,#171515 5%,#171515e8 60%,#17151590),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-inner{max-width:1250px;width:100%;margin:auto;padding:75px 24px}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:10px;font-weight:700}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:500;line-height:1.25}
+h1{font-size:clamp(43px,7vw,76px);max-width:760px;margin:18px 0}
 h1 span{color:var(--gold);font-style:italic}
-.hero p{color:#c4b8aa;max-width:570px;font-size:16px}
-.btn{display:inline-block;background:var(--wine);color:white;border:1px solid #92545d;padding:12px 22px;margin-top:18px;text-decoration:none;font-size:13px;letter-spacing:.5px}
+.hero p{color:#c4b8aa;max-width:620px}
+.btn{display:inline-block;background:var(--wine);color:white;border:1px solid #92545d;padding:11px 20px;margin-top:12px;text-decoration:none;font-size:12px}
 .btn:hover{background:#874b55}
-main{max-width:1200px;margin:auto;padding:55px 24px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
-h2{font-size:34px;margin:8px 0}
-.section-head p,.muted{color:var(--muted);font-size:14px}
+main{max-width:1250px;margin:auto;padding:45px 24px}
+section{scroll-margin-top:90px}
+.section-head{margin-bottom:25px}
+h2{font-size:34px;margin:6px 0}
+h3{font-size:23px}
+p{margin-top:9px}
+.muted{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);padding:22px;min-height:180px;transition:.2s}
+.card{background:var(--panel);border:1px solid var(--line);padding:21px;min-height:190px;transition:.2s}
 .card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.number{color:var(--gold);font-size:12px;letter-spacing:2px}
-.card h3{font-size:20px;margin:13px 0 8px}
-.card p{color:var(--muted);font-size:13px;margin:0}
-.card button{background:none;border:0;color:var(--gold);padding:14px 0 0;font-size:12px}
-.progress-wrap{background:var(--panel);padding:25px;border:1px solid var(--line);margin:35px 0}
-.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
-.progress{height:5px;background:#423b37;margin-top:14px}
-.progress-fill{height:100%;background:var(--gold);width:0%;transition:.3s}
-.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
-.panel{background:var(--panel);border:1px solid var(--line);padding:25px}
-.panel h3{font-size:23px;margin-top:0}
-.lesson{border-bottom:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.lesson:last-child{border:0}
-.lesson strong{font-size:14px;font-weight:500}
-.lesson small{display:block;color:var(--muted);font-size:12px}
-.lesson button,.term button{border:1px solid var(--line);background:transparent;color:var(--gold);padding:8px 12px;font-size:11px;white-space:nowrap}
-.lesson button.done{background:#354132;color:#c5d2bd;border-color:#53684e}
+.number{color:var(--gold);font-size:11px;letter-spacing:2px}
+.card h3{font-size:19px;margin:12px 0 7px}
+.card p{color:var(--muted);font-size:12px}
+.card button{background:none;border:0;color:var(--gold);padding:12px 0 0;font-size:11px}
+.progress-wrap{background:var(--panel);padding:22px;border:1px solid var(--line);margin:25px 0 45px}
+.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.progress{height:5px;background:#423b37;margin-top:12px}
+.progress-fill{height:100%;background:var(--gold);width:0;transition:.3s}
+.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:24px;margin-bottom:15px}
+.panel h3{margin-top:0}
+.lesson-row{border-bottom:1px solid var(--line);padding:15px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.lesson-row:last-child{border:0}
+.lesson-row strong{font-size:13px;font-weight:500}
+.lesson-row small{display:block;color:var(--muted);font-size:11px}
+.small-btn{border:1px solid var(--line);background:transparent;color:var(--gold);padding:8px 12px;font-size:11px;white-space:nowrap}
+.small-btn:hover{border-color:var(--gold)}
+.small-btn.done{background:#354132;color:#c5d2bd}
+#reader{display:none;background:var(--panel);border:1px solid var(--gold);padding:clamp(18px,4vw,38px);margin:25px 0}
+#reader h2{font-size:34px;color:var(--gold);max-width:850px}
+#reader h3{font-size:23px;margin-top:30px}
+#reader p{color:#d1c6b9}
+#reader li{color:#d1c6b9;margin:8px 0}
+.close{float:right;background:none;color:var(--gold);border:1px solid var(--line);padding:7px 12px}
+.callout{border-left:3px solid var(--gold);background:#29231f;padding:15px 18px;margin:20px 0;color:#d7c8b3}
+.definition{background:#292423;padding:15px 18px;margin:18px 0;border:1px solid var(--line)}
+.definition strong{color:var(--gold)}
+.tag{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
 .search{width:100%;background:#171515;border:1px solid var(--line);padding:13px;color:var(--text);outline:none;margin:10px 0 18px}
 .search:focus{border-color:var(--gold)}
-.term{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}
+.term{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}
 .term strong{font-family:'Playfair Display',serif;font-size:17px}
-.term small{display:block;color:var(--muted);font-size:12px}
-.term em{color:var(--gold);font-size:13px;font-style:normal}
-.resources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.term small{display:block;color:var(--muted);font-size:11px}
+.term em{color:var(--gold);font-size:13px;font-style:normal;text-align:right}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .resource{padding:18px;background:var(--panel2);border:1px solid var(--line);text-decoration:none;color:var(--text)}
 .resource:hover{border-color:var(--gold)}
 .resource strong{display:block;font-family:'Playfair Display',serif;font-size:18px}
-.resource span{font-size:12px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:35px 24px;text-align:center;color:var(--muted);font-size:12px}
-#reader{display:none;background:var(--panel);border:1px solid var(--gold);padding:30px;margin:25px 0}
-#reader h2{color:var(--gold)}
-#reader p{color:#d1c6b9}
-.close{float:right;background:none;color:var(--gold);border:1px solid var(--line);padding:7px 12px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
-@media(max-width:550px){.nav{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr 1fr}.card{padding:15px;min-height:165px}.hero-inner{padding:60px 22px}.resources{grid-template-columns:1fr}main{padding:40px 18px}.section-head{display:block}}
+.resource span{font-size:11px;color:var(--muted)}
+.quiz-question{padding:17px 0;border-bottom:1px solid var(--line)}
+.quiz-question p{font-size:14px}
+.answer{display:block;width:100%;text-align:left;background:#292423;color:var(--text);border:1px solid var(--line);padding:10px 13px;margin:7px 0;font-size:12px}
+.answer:hover{border-color:var(--gold)}
+.answer.correct{border-color:var(--green);background:#283027}
+.answer.wrong{border-color:#a45b61;background:#382326}
+.explanation{display:none;color:var(--muted);font-size:12px;padding:7px 0}
+#quizResult{margin-top:18px;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.resources{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{align-items:flex-start;flex-direction:column}nav{gap:12px}.grid{grid-template-columns:1fr 1fr}.card{padding:14px;min-height:175px}.hero-inner{padding:55px 20px}main{padding:35px 17px}.resources{grid-template-columns:1fr}.term{gap:8px}.term strong{font-size:15px}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
-  <div class="nav">
-    <div class="logo">Psychology Academy</div>
-    <nav>
-      <a href="#faculties">Факультеты</a>
-      <a href="#lectures">Лекции</a>
-      <a href="#dictionary">Словарь RU / FR</a>
-      <a href="#library">Библиотека</a>
-    </nav>
-  </div>
+<div class="nav">
+<div class="logo">Psychology Academy</div>
+<nav>
+<a href="#faculties">Факультеты</a>
+<a href="#lectures">Лекции</a>
+<a href="#quiz">Тесты</a>
+<a href="#dictionary">Словарь RU / FR</a>
+<a href="#library">Библиотека</a>
+</nav>
+</div>
 </header>
 
 <section class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">Your personal psychology library</div>
-    <h1>Изучай человека.<br><span>Понимай разум.</span></h1>
-    <p>Твоя личная академия психологии. Университетская программа, научные исследования, лекции и французская психологическая терминология — в одном пространстве.</p>
-    <a class="btn" href="#faculties">Начать обучение →</a>
-  </div>
+<div class="hero-inner">
+<div class="eyebrow">Your personal psychology university</div>
+<h1>Изучай человека.<br><span>Понимай разум.</span></h1>
+<p>Самостоятельное университетское образование в области психологии: научные теории, история дисциплины, мозг, когнитивные процессы, личность, клиническая психология и психотерапия.</p>
+<a class="btn" href="#faculties">Открыть учебную программу →</a>
+</div>
 </section>
 
 <main>
-  <section class="progress-wrap">
-    <div class="progress-top"><span>Твой академический прогресс</span><strong id="progressText">0% завершено</strong></div>
-    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
-  </section>
 
-  <section id="faculties">
-    <div class="section-head">
-      <div><div class="eyebrow">Curriculum</div><h2>Факультеты</h2><p>Восемь направлений для фундаментального изучения психологии.</p></div>
-    </div>
-    <div class="grid" id="facultyGrid"></div>
-  </section>
+<div class="progress-wrap">
+<div class="progress-top"><span>Твой академический прогресс</span><strong id="progressText">0% завершено</strong></div>
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+<p class="muted" id="progressDetail">Начни с первой лекции, чтобы отслеживать обучение.</p>
+</div>
 
-  <section id="lectures" style="padding-top:65px">
-    <div class="section-head">
-      <div><div class="eyebrow">Study programme</div><h2>Лекционный зал</h2><p>Начни с основ и постепенно углубляй знания.</p></div>
-    </div>
-    <div id="reader">
-      <button class="close" onclick="closeReader()">Закрыть ✕</button>
-      <div class="eyebrow">Lecture notes</div>
-      <h2 id="readerTitle"></h2>
-      <div id="readerContent"></div>
-    </div>
-    <div class="columns">
-      <div class="panel">
-        <h3>Вводные лекции</h3>
-        <div id="lessonList"></div>
-      </div>
-      <div class="panel">
-        <h3>Как учиться эффективно</h3>
-        <p class="muted">Психология требует не только запоминания, но и критического мышления.</p>
-        <div class="lesson"><div><strong>01. Изучай понятия</strong><small>Понимай определения и теории.</small></div></div>
-        <div class="lesson"><div><strong>02. Ищи доказательства</strong><small>Читайте научные исследования.</small></div></div>
-        <div class="lesson"><div><strong>03. Повторяй материал</strong><small>Возвращайся к пройденным темам.</small></div></div>
-        <div class="lesson"><div><strong>04. Проверяй себя</strong><small>Используй тесты и карточки.</small></div></div>
-      </div>
-    </div>
-  </section>
+<section id="faculties">
+<div class="section-head">
+<div class="eyebrow">Curriculum · 8 departments</div>
+<h2>Факультеты академии</h2>
+<p class="muted">Последовательная программа по ключевым областям современной психологии.</p>
+</div>
+<div class="grid" id="facultyGrid"></div>
+</section>
 
-  <section id="dictionary" style="padding-top:65px">
-    <div class="section-head">
-      <div><div class="eyebrow">Bilingual terminology</div><h2>Словарь психологии</h2><p>Основные психологические понятия на русском и французском.</p></div>
-    </div>
-    <div class="panel">
-      <input class="search" id="termSearch" placeholder="Поиск термина на русском или французском..." oninput="renderTerms()">
-      <div id="termList"></div>
-    </div>
-  </section>
+<section id="lectures" style="padding-top:60px">
+<div class="section-head">
+<div class="eyebrow">Academic courses</div>
+<h2>Лекционный зал</h2>
+<p class="muted">Подробные занятия, теоретические основы и научные примеры.</p>
+</div>
+<div id="reader">
+<button class="close" onclick="closeReader()">Закрыть ✕</button>
+<div class="eyebrow" id="readerFaculty"></div>
+<h2 id="readerTitle"></h2>
+<div id="readerContent"></div>
+<button class="btn" id="completeButton" onclick="completeCurrent()">Отметить лекцию как пройденную ✓</button>
+</div>
+<div class="columns">
+<div class="panel">
+<h3>Учебная программа</h3>
+<div id="lessonList"></div>
+</div>
+<div>
+<div class="panel">
+<h3>Как работать с материалом</h3>
+<p class="muted">Предлагаемый академический подход:</p>
+<div class="lesson-row"><div><strong>01. Понимание</strong><small>Разберись в теории, а не только в определении.</small></div></div>
+<div class="lesson-row"><div><strong>02. Контекст</strong><small>Узнай, кто разработал концепцию и почему.</small></div></div>
+<div class="lesson-row"><div><strong>03. Критика</strong><small>Изучи ограничения и альтернативные объяснения.</small></div></div>
+<div class="lesson-row"><div><strong>04. Применение</strong><small>Попробуй объяснить явление на примере.</small></div></div>
+</div>
+<div class="panel">
+<h3>Принцип академии</h3>
+<p class="muted">Психология — наука о сложном человеке. Ни одна теория не объясняет всё поведение, а научное знание постоянно пересматривается на основе новых данных.</p>
+</div>
+</div>
+</div>
+</section>
 
-  <section id="library" style="padding-top:65px">
-    <div class="section-head">
-      <div><div class="eyebrow">Academic resources</div><h2>Научная библиотека</h2><p>Ресурсы для самостоятельного университетского обучения.</p></div>
-    </div>
-    <div class="resources">
-      <a class="resource" href="https://openstax.org/subjects/social-sciences" target="_blank"><strong>OpenStax</strong><span>Бесплатные учебники и академические материалы.</span></a>
-      <a class="resource" href="https://nobaproject.com/" target="_blank"><strong>Noba Project</strong><span>Модули по различным областям психологии.</span></a>
-      <a class="resource" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank"><strong>PubMed</strong><span>Научные публикации и медицинские исследования.</span></a>
-      <a class="resource" href="https://www.apa.org/" target="_blank"><strong>American Psychological Association</strong><span>Исследования, стандарты и профессиональные материалы.</span></a>
-      <a class="resource" href="https://www.cairn.info/" target="_blank"><strong>Cairn.info</strong><span>Франкоязычные научные публикации.</span></a>
-      <a class="resource" href="https://www.persee.fr/" target="_blank"><strong>Persée</strong><span>Французская научная библиотека.</span></a>
-    </div>
-  </section>
+<section id="quiz" style="padding-top:55px">
+<div class="section-head">
+<div class="eyebrow">Knowledge assessment</div>
+<h2>Проверка знаний</h2>
+<p class="muted">Проверь понимание фундаментальных понятий психологии.</p>
+</div>
+<div class="panel">
+<div id="quizContent"></div>
+<div id="quizResult"></div>
+<button class="btn" onclick="resetQuiz()">Пройти тест заново</button>
+</div>
+</section>
+
+<section id="dictionary" style="padding-top:55px">
+<div class="section-head">
+<div class="eyebrow">Bilingual terminology</div>
+<h2>Психологический словарь</h2>
+<p class="muted">Русские и французские термины с академическими определениями.</p>
+</div>
+<div class="panel">
+<input class="search" id="termSearch" placeholder="Поиск на русском или французском..." oninput="renderTerms()">
+<div id="termList"></div>
+</div>
+</section>
+
+<section id="library" style="padding-top:55px">
+<div class="section-head">
+<div class="eyebrow">Scientific resources</div>
+<h2>Научная библиотека</h2>
+<p class="muted">Учебники, научные статьи и франкоязычные академические источники.</p>
+</div>
+<div class="resources">
+<a class="resource" href="https://openstax.org/subjects/social-sciences" target="_blank"><strong>OpenStax</strong><span>Бесплатные учебники, в том числе по психологии.</span></a>
+<a class="resource" href="https://nobaproject.com/" target="_blank"><strong>Noba Project</strong><span>Учебные модули по психологии от преподавателей и исследователей.</span></a>
+<a class="resource" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank"><strong>PubMed</strong><span>Медицинские и нейробиологические научные публикации.</span></a>
+<a class="resource" href="https://www.apa.org/" target="_blank"><strong>American Psychological Association</strong><span>Психологическая наука, исследования и профессиональные стандарты.</span></a>
+<a class="resource" href="https://www.cairn.info/" target="_blank"><strong>Cairn.info</strong><span>Франкоязычные публикации по гуманитарным и социальным наукам.</span></a>
+<a class="resource" href="https://www.persee.fr/" target="_blank"><strong>Persée</strong><span>Научные журналы и архивы на французском языке.</span></a>
+<a class="resource" href="https://www.cochranelibrary.com/" target="_blank"><strong>Cochrane Library</strong><span>Систематические обзоры медицинских вмешательств.</span></a>
+<a class="resource" href="https://scholar.google.com/" target="_blank"><strong>Google Scholar</strong><span>Поиск научных статей, книг и цитирований.</span></a>
+<a class="resource" href="https://www.who.int/" target="_blank"><strong>World Health Organization</strong><span>Международные материалы о психическом здоровье.</span></a>
+</div>
+</section>
+
 </main>
 
 <footer>
-  PSYCHOLOGY ACADEMY · A SPACE FOR KNOWLEDGE AND DISCOVERY
+PSYCHOLOGY ACADEMY · KNOWLEDGE · SCIENCE · HUMAN MIND
+<br><br>
+Образовательный проект для самостоятельного изучения. Материалы не заменяют профессиональную диагностику или медицинскую помощь.
 </footer>
 
 <script>
-const faculties = [
-["01","Основы психологии","История, методы, школы и фундаментальные теории."],
-["02","Биологическая психология","Мозг, нервная система, гормоны и поведение."],
-["03","Когнитивная психология","Память, внимание, мышление и восприятие."],
-["04","Психология личности","Личность, темперамент, характер и индивидуальность."],
-["05","Эмоции и отношения","Эмоции, привязанность, любовь и социальное поведение."],
-["06","Клиническая психология","Психологические расстройства, диагностика и оценка."],
-["07","Психотерапия","Терапевтические подходы и методы психологической помощи."],
-["08","Психиатрия и психофармакология","Психические расстройства и действие лекарственных препаратов."]
+const faculties=[
+["01","Основы психологии","История, методы исследования, школы и фундаментальные концепции."],
+["02","Биологическая психология","Мозг, нейроны, нервная система, гормоны и поведение."],
+["03","Когнитивная психология","Память, внимание, мышление, восприятие и язык."],
+["04","Психология личности","Теории личности, индивидуальные различия и развитие."],
+["05","Эмоции и отношения","Эмоции, привязанность, межличностные отношения и социальное поведение."],
+["06","Клиническая психология","Психопатология, оценка, психологические расстройства и помощь."],
+["07","Психотерапия","Терапевтические школы, методы и доказательная практика."],
+["08","Психиатрия и психофармакология","Психические расстройства, нейробиология и принципы фармакотерапии."]
 ];
 
-const lessons = [
-{title:"Что такое психология?",faculty:"Основы психологии",time:"15 минут",content:[
-"Психология — это научная дисциплина, изучающая поведение, психические процессы и внутренний опыт человека.",
-"Она исследует такие явления, как память, эмоции, внимание, мышление, мотивация, личность и социальное взаимодействие.",
-"Современная психология опирается на научный метод: формулирование гипотез, наблюдение, эксперименты, анализ данных и воспроизводимость результатов.",
-"Психология не сводится к интуитивному пониманию людей. Её задача — проверять объяснения человеческого поведения с помощью систематических исследований."
+const lessons=[
+{
+id:"l1",faculty:0,title:"Психология как научная дисциплина",time:"35 минут",
+sections:[
+["1. Определение психологии",`Психология — научная дисциплина, изучающая поведение и психические процессы. К психическим процессам относят восприятие, память, внимание, мышление, эмоции, мотивацию и другие формы психической активности.
+
+Поведение — наблюдаемые действия и реакции организма. Психические процессы не всегда можно наблюдать непосредственно, поэтому исследователи изучают их через экспериментальные задачи, самоотчёты, физиологические показатели и поведенческие данные.
+
+Психология исследует человека на нескольких уровнях: биологическом, индивидуальном, межличностном и социально-культурном. Эти уровни не исключают друг друга: поведение обычно возникает в результате их взаимодействия.`],
+["2. Психология и научный метод",`Научное исследование начинается с вопроса. Исследователь формулирует гипотезу — проверяемое предположение о связи между явлениями.
+
+Затем выбирается метод: наблюдение, эксперимент, опрос, корреляционное исследование, клиническое интервью или анализ уже существующих данных.
+
+В эксперименте исследователь изменяет независимую переменную и измеряет возможные изменения зависимой переменной. При грамотном контроле условий эксперимент позволяет оценивать причинные связи.
+
+Корреляционное исследование показывает, насколько две переменные связаны. Однако корреляция сама по себе не доказывает причинность: возможна обратная причинность или влияние третьего фактора.`],
+["3. Основные методы",`Эксперимент позволяет контролировать условия и проверять гипотезы о причинных отношениях.
+
+Наблюдение помогает изучать поведение в естественной или специально организованной ситуации. Его ограничение — риск субъективной интерпретации.
+
+Опросы и интервью позволяют изучать переживания, установки и воспоминания. Результаты могут зависеть от формулировки вопросов, социальной желательности и особенностей памяти.
+
+Психометрические методы используют стандартизированные инструменты для измерения психологических характеристик. Важные свойства теста — надёжность и валидность. Надёжность связана с устойчивостью измерения, валидность — с тем, действительно ли инструмент измеряет заявленный конструкт.`],
+["4. Основные направления психологии",`Бихевиоризм сосредоточился на наблюдаемом поведении и закономерностях научения. Его представители исследовали обусловливание и подкрепление.
+
+Психоаналитическая традиция подчёркивала роль бессознательных процессов, конфликтов и раннего опыта. Современные психодинамические подходы значительно разнообразнее классической теории Фрейда.
+
+Гештальтпсихология изучала организацию восприятия и целостные структуры опыта.
+
+Гуманистическая психология обращала внимание на субъективный опыт, личностный рост и стремление к самореализации.
+
+Когнитивная психология исследует обработку информации, память, внимание, язык и принятие решений.`],
+["5. Этические принципы",`Исследования с участием людей должны учитывать информированное согласие, конфиденциальность, право отказаться от участия и минимизацию возможного вреда.
+
+Обман участников в исследовании требует особого этического обоснования и последующего объяснения процедуры. Исследователь обязан честно сообщать результаты, не подгонять данные под желаемую гипотезу и раскрывать ограничения работы.`],
+["6. Итоги и вопросы для размышления",`Психология изучает поведение и психические процессы с помощью научных методов. Разные направления используют различные теоретические модели, но научное качество исследования определяется не привлекательностью теории, а проверяемостью, методологией и доказательствами.
+
+Подумай: почему наблюдение за человеком не всегда позволяет точно понять причины его поведения? Какие дополнительные данные могли бы помочь?`]
 ]},
-{title:"История психологической науки",faculty:"Основы психологии",time:"20 минут",content:[
-"Психология формировалась на пересечении философии, медицины и естественных наук.",
-"В конце XIX века Вильгельм Вундт организовал лабораторию экспериментальной психологии в Лейпциге. Это стало важной вехой в становлении психологии как самостоятельной науки.",
-"Структурализм пытался изучать элементы сознательного опыта. Функционализм исследовал назначение психических процессов.",
-"Позже появились бихевиоризм, гештальтпсихология, психоанализ, гуманистическая и когнитивная психология."
+{
+id:"l2",faculty:0,title:"История психологии и великие школы",time:"40 минут",
+sections:[
+["1. Философские истоки",`Вопросы о сознании, душе, знании и природе человека обсуждались задолго до появления экспериментальной психологии.
+
+Декарт рассматривал проблему отношений тела и разума. Джон Локк развивал эмпирическую традицию, согласно которой знания формируются через опыт. Эти философские дискуссии подготовили почву для дальнейшего исследования психики.`],
+["2. Рождение экспериментальной психологии",`В 1879 году Вильгельм Вундт создал в Лейпциге лабораторию экспериментальной психологии. Эта дата часто рассматривается как символ институционального становления психологии самостоятельной научной дисциплиной.
+
+Вундт исследовал сознательный опыт и психические процессы с помощью контролируемых процедур. Его работа способствовала развитию экспериментальных методов и профессионального образования психологов.`],
+["3. Структурализм и функционализм",`Структурализм стремился описывать элементы сознательного опыта. Эдвард Титченер развивал эту традицию в англоязычной психологии.
+
+Функционализм интересовался тем, какую роль психические процессы играют в адаптации организма. Уильям Джеймс был одной из центральных фигур этого направления. Его книга «Принципы психологии» оказала большое влияние на дисциплину.`],
+["4. Бихевиоризм",`Джон Уотсон предложил сделать наблюдаемое поведение центральным предметом психологии. Позднее Б. Ф. Скиннер исследовал оперантное обусловливание — изменение вероятности поведения под влиянием его последствий.
+
+Бихевиоризм помог сделать исследование поведения более систематическим. Однако его ранние версии недостаточно учитывали внутренние когнитивные процессы.`],
+["5. Психоанализ и гуманистическая традиция",`Зигмунд Фрейд предложил влиятельную теорию бессознательных процессов и психодинамических конфликтов. Многие конкретные положения классического психоанализа остаются предметом научной критики, однако историческое влияние традиции на культуру и клиническую практику велико.
+
+Карл Роджерс и Абрахам Маслоу стали важными представителями гуманистической психологии. Они подчёркивали субъективный опыт, личностный рост и значение отношений.`],
+["6. Когнитивная революция",`В середине XX века усилился интерес к внутренним механизмам обработки информации. Исследователи стали систематически изучать внимание, память, язык и мышление.
+
+Дональд Бродбент исследовал избирательное внимание. Джордж Миллер внёс вклад в изучение ограничений кратковременного хранения информации. Жан Пиаже изучал когнитивное развитие детей.
+
+Современная психология объединяет экспериментальные, нейронаучные, социальные, клинические и культурные подходы.`]
 ]},
-{title:"Нервная система и поведение",faculty:"Биологическая психология",time:"25 минут",content:[
-"Нервная система обеспечивает получение информации, её обработку и координацию ответов организма.",
-"Центральная нервная система включает головной и спинной мозг. Периферическая нервная система соединяет их с органами и тканями.",
-"Нейроны передают сигналы посредством электрических импульсов и химической передачи в синапсах.",
-"Биологическая психология исследует, как работа мозга и нервной системы связана с поведением, эмоциями и познанием."
+{
+id:"l3",faculty:1,title:"Мозг и нервная система",time:"45 минут",
+sections:[
+["1. Организация нервной системы",`Нервная система обеспечивает передачу информации, координацию движений, обработку сенсорных сигналов и регуляцию внутренних функций организма.
+
+Центральная нервная система состоит из головного и спинного мозга. Периферическая нервная система включает нервы и нервные структуры вне центральной нервной системы.
+
+Соматическая система участвует в передаче сенсорной информации и управлении произвольными движениями. Вегетативная система регулирует многие непроизвольные процессы, включая сердечный ритм и пищеварение.`],
+["2. Нейрон: строение и функция",`Нейрон — специализированная клетка, участвующая в обработке и передаче информации. Дендриты обычно принимают сигналы, тело клетки интегрирует поступающую информацию, а аксон передаёт электрический сигнал к другим клеткам.
+
+Потенциал действия — кратковременное изменение электрического потенциала мембраны, которое распространяется вдоль аксона. Его возникновение связано с движением ионов через мембранные каналы.
+
+Многие аксоны покрыты миелином, который повышает скорость проведения нервного импульса.`],
+["3. Синаптическая передача",`Синапс — специализированное место коммуникации между нейронами или между нейроном и другой клеткой.
+
+При химической передаче электрический сигнал приводит к выделению нейромедиатора. Он взаимодействует с рецепторами принимающей клетки и может изменять её активность.
+
+К известным нейромедиаторам относятся дофамин, серотонин, ацетилхолин, глутамат и ГАМК. Их функции зависят от типа рецептора, области мозга и контекста работы нейронной сети.`],
+["4. Основные структуры мозга",`Кора больших полушарий участвует в сложных процессах восприятия, движения, языка, планирования и мышления.
+
+Гиппокамп играет важную роль в формировании определённых видов памяти и пространственной навигации.
+
+Миндалина участвует в обработке эмоционально значимой информации, включая обнаружение угрозы. Она не является единственным «центром страха».
+
+Мозжечок важен для координации движений и моторного обучения, а также участвует в ряде когнитивных процессов.
+
+Ствол мозга содержит структуры, необходимые для поддержания жизненно важных функций и регуляции бодрствования.`],
+["5. Нейропластичность",`Нейропластичность — способность нервной системы изменяться в ответ на опыт, обучение, развитие и повреждение.
+
+Синаптическая пластичность включает изменения эффективности передачи сигнала между нейронами. Долговременная потенциация — один из изучаемых механизмов усиления синаптической передачи.
+
+Пластичность не означает, что мозг может без ограничений восстанавливать любые функции. Результаты зависят от возраста, характера повреждения, времени и условий обучения.`],
+["6. Связь мозга и поведения",`Нельзя объяснять сложное поведение работой одной изолированной области мозга. Психические процессы возникают благодаря взаимодействию распределённых нейронных сетей и влиянию организма и среды.
+
+Нейронаука использует методы нейровизуализации, электроэнцефалографии, экспериментальные задачи и исследования пациентов с неврологическими нарушениями.
+
+Важно различать корреляцию активности мозга с задачей и доказательство того, что конкретная структура является причиной поведения.`]
 ]},
-{title:"Память и обучение",faculty:"Когнитивная психология",time:"20 минут",content:[
-"Память — это процессы кодирования, хранения и извлечения информации.",
-"Сенсорная память кратковременно удерживает информацию от органов чувств. Рабочая память помогает временно сохранять и обрабатывать сведения.",
-"Долговременная память включает декларативные и недекларативные формы.",
-"Обучение связано с изменением знаний или поведения в результате опыта. Повторение с интервалами и активное воспроизведение помогают закреплять материал."
+{
+id:"l4",faculty:2,title:"Память, внимание и мышление",time:"45 минут",
+sections:[
+["1. Что такое когнитивные процессы",`Когнитивная психология изучает процессы получения, преобразования, хранения и использования информации. К ним относятся восприятие, внимание, память, язык, мышление и принятие решений.
+
+Эти процессы взаимосвязаны. Например, внимание влияет на то, какая информация будет обработана глубже, а знания из долговременной памяти помогают интерпретировать восприятие.`],
+["2. Системы памяти",`Сенсорная память кратковременно удерживает информацию от органов чувств. Она позволяет сохранять следы сенсорного сигнала после его прекращения.
+
+Рабочая память поддерживает информацию, необходимую для выполнения текущей задачи. Она участвует в чтении, решении задач и понимании сложных предложений.
+
+Долговременная память хранит знания и опыт на длительных временных интервалах. Декларативная память включает эпизодические воспоминания и семантические знания. Недекларативная память включает навыки и другие формы научения.`],
+["3. Как мы забываем",`Забывание может быть связано с недостаточным кодированием, интерференцией, изменением контекста и трудностями извлечения.
+
+Проактивная интерференция возникает, когда ранее усвоенная информация мешает запоминанию новой. Ретроактивная интерференция — когда новая информация затрудняет воспроизведение старой.
+
+Воспоминания не всегда являются точной записью прошлого: извлечение может сопровождаться реконструкцией и ошибками.`],
+["4. Внимание",`Внимание — совокупность процессов отбора и распределения ресурсов обработки информации.
+
+Избирательное внимание позволяет сосредоточиться на одних стимулах и игнорировать другие. Разделённое внимание связано с попыткой выполнять несколько задач одновременно.
+
+Исследования показывают, что переключение между сложными задачами часто имеет когнитивную стоимость: человеку требуется время для перенастройки внимания.`],
+["5. Мышление и решение задач",`Мышление включает формирование понятий, рассуждение, планирование и решение проблем.
+
+Дедуктивное рассуждение позволяет делать выводы из общих правил. Индуктивное рассуждение строит обобщения на основе отдельных наблюдений.
+
+Эвристики — быстрые стратегии принятия решений. Они экономят усилия, но могут приводить к систематическим ошибкам.`],
+["6. Канеман и когнитивные искажения",`Даниэль Канеман и Амос Тверски исследовали эвристики и систематические ошибки суждений.
+
+Эвристика доступности связана с оценкой вероятности события на основе того, насколько легко примеры приходят в голову. Эвристика репрезентативности связана с оценкой сходства с типичным образом.
+
+Важно не воспринимать каждое отклонение от рациональной модели как патологию: быстрые стратегии часто полезны в повседневной жизни.`],
+["7. Как эффективнее учиться",`Активное воспроизведение — попытка вспомнить материал без подсказки — помогает обнаруживать пробелы в знаниях.
+
+Распределённое повторение предполагает возвращение к информации через интервалы. Чередование типов задач может улучшать способность выбирать подходящий способ решения.
+
+Полезно сочетать чтение с самостоятельным объяснением, практическими вопросами и обратной связью.`]
 ]},
-{title:"Теории личности",faculty:"Психология личности",time:"25 минут",content:[
-"Личность — относительно устойчивый комплекс характеристик, влияющих на мысли, эмоции и поведение человека.",
-"Теория черт описывает индивидуальные различия через устойчивые измерения. Одна из известных моделей — Большая пятёрка.",
-"Психодинамические теории уделяют внимание бессознательным процессам и внутренним конфликтам.",
-"Социально-когнитивные подходы рассматривают взаимодействие личностных факторов, поведения и окружающей среды."
+{
+id:"l5",faculty:3,title:"Психология личности",time:"40 минут",
+sections:[
+["1. Что такое личность",`Личность — совокупность относительно устойчивых характеристик, которые связаны с типичными способами думать, чувствовать и действовать.
+
+Личностные характеристики не являются неизменными. На них могут влиять развитие, жизненные обстоятельства, социальная среда и целенаправленные изменения.`],
+["2. Теория черт и Большая пятёрка",`Модель Big Five описывает личность через пять широких измерений: открытость опыту, добросовестность, экстраверсию, доброжелательность и нейротизм.
+
+Это не пять типов людей, а измерения, по которым люди различаются в степени выраженности характеристик.
+
+Модель широко используется в исследованиях индивидуальных различий. Она описывает статистические закономерности, но не предназначена для исчерпывающего объяснения конкретного человека.`],
+["3. Психодинамические подходы",`Психодинамические теории рассматривают влияние бессознательных процессов, внутренних конфликтов и ранних отношений.
+
+Классическая теория Фрейда исторически значима, но многие её специфические положения трудно проверять современными научными методами.
+
+Современные психодинамические модели отличаются от раннего психоанализа и включают исследования отношений, эмоциональной регуляции и повторяющихся межличностных паттернов.`],
+["4. Социально-когнитивная теория",`Альберт Бандура подчёркивал роль наблюдательного научения и самоэффективности — убеждения человека в своей способности организовать действия для достижения результата.
+
+Взаимодействие человека, поведения и среды описывается принципом взаимного детерминизма.
+
+Человек не только реагирует на обстоятельства, но и влияет на них через собственные действия.`],
+["5. Развитие личности",`Личностные характеристики могут проявляться по-разному в зависимости от возраста, жизненных ролей и контекста.
+
+Исследования развития личности изучают стабильность индивидуальных различий и изменения характеристик на протяжении жизни.
+
+Важно различать устойчивость черт и неизменность: относительно стабильные различия совместимы с индивидуальным развитием.`],
+["6. Личность и культура",`Культурная среда влияет на нормы поведения, самоописание и способы выражения эмоций.
+
+Некоторые психологические модели создавались преимущественно на западных выборках. Поэтому исследователи проверяют, насколько результаты применимы в других культурных контекстах.
+
+Культурная психология помогает учитывать различия в ценностях, социальных практиках и представлениях о личности.`]
 ]},
-{title:"Эмоции и привязанность",faculty:"Эмоции и отношения",time:"20 минут",content:[
-"Эмоции — сложные реакции, включающие субъективное переживание, физиологические изменения и тенденции к действию.",
-"Эмоции помогают оценивать происходящее и адаптироваться к окружающей среде.",
-"Теория привязанности исследует формирование эмоциональных связей между людьми.",
-"Современные исследования рассматривают влияние социальных отношений на психологическое благополучие."
+{
+id:"l6",faculty:4,title:"Эмоции, привязанность и отношения",time:"40 минут",
+sections:[
+["1. Природа эмоций",`Эмоции включают субъективное переживание, физиологические изменения, оценку ситуации и тенденции к действию.
+
+Они помогают организму оценивать значимые события и готовиться к возможным реакциям. Однако эмоции не всегда дают точную информацию о внешней реальности.
+
+Разные теории по-разному объясняют последовательность телесных реакций, интерпретации ситуации и субъективного чувства.`],
+["2. Теории эмоций",`Теория Джеймса — Ланге связывает эмоциональное переживание с восприятием телесных изменений.
+
+Теория Кэннона — Барда подчёркивает, что эмоциональное переживание и физиологическая реакция могут возникать параллельно.
+
+Двухфакторная теория Шехтера — Зингера предполагает роль физиологического возбуждения и когнитивной интерпретации ситуации.
+
+Современные подходы рассматривают эмоции как сложные процессы, зависящие от мозга, тела, контекста и опыта.`],
+["3. Теория привязанности",`Джон Боулби разработал теоретические основы привязанности, подчёркивая значение ранних отношений для безопасности и развития.
+
+Мэри Эйнсворт внесла вклад в эмпирическое изучение индивидуальных различий привязанности с помощью процедуры «Незнакомая ситуация».
+
+В исследованиях описываются различные паттерны поведения привязанности. Их не следует использовать как простые ярлыки для оценки всей личности взрослого человека.`],
+["4. Социальная психология отношений",`Межличностные отношения зависят от взаимодействия индивидуальных особенностей, ожиданий, социальных норм и обстоятельств.
+
+Социальная поддержка может быть связана с благополучием и устойчивостью к стрессу. При этом качество поддержки и соответствие потребностям человека имеют большое значение.
+
+Коммуникация включает вербальные и невербальные сигналы, интерпретация которых зависит от контекста.`],
+["5. Эмоциональная регуляция",`Эмоциональная регуляция — процессы, с помощью которых человек влияет на возникновение, интенсивность, продолжительность или выражение эмоций.
+
+Джеймс Гросс предложил влиятельную процессуальную модель регуляции эмоций. Она различает стратегии, применяемые до возникновения полной эмоциональной реакции, и стратегии, используемые после её появления.
+
+Когнитивная переоценка и подавление эмоционального выражения могут иметь разные последствия в зависимости от контекста.`]
 ]},
-{title:"Введение в клиническую психологию",faculty:"Клиническая психология",time:"25 минут",content:[
-"Клиническая психология изучает психологические аспекты психических расстройств, диагностики, профилактики и психологической помощи.",
-"Психологическая оценка может включать интервью, стандартизированные опросники и наблюдение.",
-"Диагностика требует профессиональной подготовки и учёта клинического контекста.",
-"Психологические симптомы нельзя надёжно оценить по одному признаку или интернет-тесту."
+{
+id:"l7",faculty:5,title:"Введение в клиническую психологию",time:"45 минут",
+sections:[
+["1. Предмет клинической психологии",`Клиническая психология изучает психологические аспекты психического здоровья, трудностей адаптации, психических расстройств, психологической оценки и помощи.
+
+Она объединяет научные исследования, профессиональную оценку и практические методы поддержки.
+
+Клиническая психология пересекается с психиатрией, нейропсихологией и психотерапией, но эти области не являются взаимозаменяемыми.`],
+["2. Психопатология и классификация",`Психопатология исследует психологические проявления и закономерности психических расстройств.
+
+В международной практике используются классификационные системы, включая DSM и ICD. Они помогают специалистам описывать клинические состояния и стандартизировать коммуникацию.
+
+Диагноз требует комплексной оценки. Один симптом, отдельный тест или описание в интернете не позволяют достоверно определить расстройство.`],
+["3. Биопсихосоциальная модель",`Биопсихосоциальная модель рассматривает здоровье и расстройства как результат взаимодействия биологических, психологических и социальных факторов.
+
+Биологические факторы могут включать наследственность, состояние организма и особенности нервной системы.
+
+Психологические факторы могут включать когнитивные схемы, навыки регуляции эмоций и личный опыт.
+
+Социальные факторы могут включать отношения, условия жизни, стресс и доступ к поддержке.`],
+["4. Тревожные и депрессивные состояния",`Тревожные расстройства могут включать чрезмерную тревогу, избегание, физиологическое возбуждение и трудности контроля беспокойства.
+
+Депрессивные расстройства могут сопровождаться стойким снижением настроения или интереса, изменениями сна, энергии, концентрации и самооценки.
+
+Симптомы, продолжительность и влияние на повседневную жизнь оцениваются специалистом в контексте полной клинической картины.`],
+["5. Психологическая оценка",`Клиническая оценка может включать интервью, анализ истории жизни, наблюдение, стандартизированные опросники и оценку функционирования.
+
+Качественный инструмент должен обладать подходящими психометрическими характеристиками и использоваться в пределах своей области применения.
+
+Результаты оценки интерпретируются с учётом культурного, социального и медицинского контекста.`],
+["6. Принципы помощи",`Психологическая помощь должна учитывать потребности и предпочтения человека, научные данные, безопасность и профессиональную этику.
+
+Важны уважительное отношение, конфиденциальность, информированное согласие и понимание границ компетенции специалиста.
+
+При риске непосредственного вреда себе или другим необходима своевременная профессиональная помощь.`]
 ]},
-{title:"Основы психотерапии",faculty:"Психотерапия",time:"25 минут",content:[
-"Психотерапия — профессиональная форма психологической помощи, основанная на научных подходах и терапевтическом взаимодействии.",
-"К основным направлениям относятся когнитивно-поведенческая терапия, психодинамическая терапия, гуманистические и системные подходы.",
-"Различные методы имеют разные теоретические основания и области применения.",
-"Эффективность терапии зависит от множества факторов, включая проблему, метод, качество терапевтического взаимодействия и особенности человека."
+{
+id:"l8",faculty:6,title:"Основы психотерапии",time:"45 минут",
+sections:[
+["1. Что такое психотерапия",`Психотерапия — форма профессиональной помощи, использующая психологические методы для работы с эмоциональными трудностями, поведением, мышлением и отношениями.
+
+Существуют разные терапевтические школы. Они отличаются теоретическими моделями, техникой работы и способами объяснения психологических проблем.`],
+["2. Когнитивно-поведенческая терапия",`Когнитивно-поведенческая терапия (КПТ) исследует взаимосвязи мыслей, эмоций, физиологических реакций и поведения.
+
+Работа может включать выявление автоматических мыслей, проверку убеждений, поведенческие эксперименты и постепенное изменение избегающего поведения.
+
+КПТ — не просто «позитивное мышление»: она предполагает систематическую работу с интерпретациями и поведением.`],
+["3. Психодинамическая терапия",`Психодинамические подходы исследуют повторяющиеся эмоциональные и межличностные паттерны, внутренние конфликты и влияние раннего опыта.
+
+Терапевтические отношения могут использоваться для понимания привычных способов взаимодействия и эмоциональных реакций.
+
+Современные психодинамические подходы различаются по длительности и конкретным методам.`],
+["4. Гуманистические и клиент-центрированные подходы",`Карл Роджерс предложил клиент-центрированную терапию, основанную на эмпатическом понимании, конгруэнтности и безусловном позитивном отношении.
+
+В этой традиции особое значение имеет качество терапевтического контакта и способность человека исследовать собственный опыт.
+
+Терапевт не должен навязывать клиенту готовое представление о том, каким ему следует быть.`],
+["5. Системная терапия",`Системные подходы рассматривают трудности человека в контексте отношений и взаимодействий между членами семьи или других социальных систем.
+
+Вместо поиска единственной причины исследуются циклы взаимодействия, коммуникация, роли и границы.
+
+Семейная терапия может использоваться для работы с межличностными конфликтами и изменением отношений.`],
+["6. Доказательная психотерапия",`Доказательная практика объединяет лучшие доступные научные данные, клиническую экспертизу и особенности человека.
+
+Эффективность подхода оценивается по результатам исследований, качеству методологии и применимости к конкретной проблеме.
+
+Ни один метод не является универсальным для всех людей и ситуаций.`]
+]},
+{
+id:"l9",faculty:7,title:"Введение в психиатрию и психофармакологию",time:"45 минут",
+sections:[
+["1. Предмет психиатрии",`Психиатрия — медицинская специальность, занимающаяся оценкой, диагностикой, лечением и профилактикой психических расстройств.
+
+Психиатры имеют медицинское образование и могут применять медицинские методы лечения, включая фармакотерапию.
+
+Психология и психиатрия тесно взаимодействуют, но различаются по профессиональной подготовке и компетенциям.`],
+["2. Биологические и психологические факторы",`Психические расстройства нельзя свести к одному нейромедиатору или одной области мозга.
+
+В развитии и течении состояний могут участвовать генетические особенности, физиологические процессы, психологический опыт, социальная среда и стресс.
+
+Биологические объяснения важны, но не отменяют значения отношений, жизненных обстоятельств и индивидуального опыта.`],
+["3. Основы психофармакологии",`Психофармакология изучает влияние лекарственных препаратов на нервную систему, психические процессы и поведение.
+
+Препараты могут взаимодействовать с рецепторами, транспортёрами и другими молекулярными мишенями. Их действие зависит от фармакокинетики, фармакодинамики и особенностей организма.
+
+Упрощённая идея о том, что отдельное расстройство вызывается исключительно недостатком одного нейромедиатора, не отражает современную сложность нейробиологии.`],
+["4. Группы препаратов: общий обзор",`В психиатрии используются разные классы лекарственных средств, включая антидепрессанты, антипсихотические препараты, стабилизаторы настроения и анксиолитические средства.
+
+Эти группы различаются по механизмам действия, показаниям, рискам и профилю побочных эффектов.
+
+Выбор препарата, дозировки, изменение схемы и прекращение лечения относятся к компетенции медицинского специалиста. Самостоятельно менять медикаментозное лечение опасно.`],
+["5. Междисциплинарная помощь",`Поддержка психического здоровья может включать взаимодействие психиатров, клинических психологов, психотерапевтов, врачей общей практики и социальных специалистов.
+
+Психотерапия и медикаментозное лечение иногда используются вместе. Конкретный план зависит от клинической ситуации и предпочтений человека.
+
+Важны регулярная оценка результатов, информированное согласие и уважение автономии пациента.`],
+["6. Этические и научные вопросы",`В психиатрии особенно важны вопросы стигмы, прав пациента, доступности помощи и баланса между безопасностью и автономией.
+
+Научные исследования должны учитывать эффективность, переносимость, долгосрочные результаты и качество жизни.
+
+Психиатрическая информация в этом учебном разделе носит образовательный характер и не является инструкцией по самостоятельному лечению.`]
 ]}
 ];
 
-const terms = [
+const terms=[
 ["Психология","Psychologie","Наука о поведении и психических процессах."],
+["Психика","Psychisme","Совокупность психических процессов и состояний."],
 ["Сознание","Conscience","Осознаваемый субъективный опыт."],
 ["Бессознательное","Inconscient","Психические процессы вне осознанного доступа."],
-["Память","Mémoire","Процессы хранения и воспроизведения информации."],
-["Внимание","Attention","Избирательная направленность психической деятельности."],
+["Память","Mémoire","Процессы кодирования, хранения и извлечения информации."],
+["Рабочая память","Mémoire de travail","Система временного хранения и обработки информации."],
+["Внимание","Attention","Отбор и распределение ресурсов обработки информации."],
 ["Восприятие","Perception","Организация и интерпретация сенсорной информации."],
-["Мышление","Pensée","Процесс обработки информации и построения выводов."],
-["Эмоция","Émotion","Комплекс субъективных и физиологических реакций."],
+["Мышление","Pensée","Процессы рассуждения, анализа и решения проблем."],
+["Эмоция","Émotion","Комплекс субъективных, физиологических и поведенческих реакций."],
 ["Мотивация","Motivation","Процессы, направляющие поведение к цели."],
-["Личность","Personnalité","Устойчивые характеристики индивидуального поведения."],
+["Личность","Personnalité","Относительно устойчивые характеристики человека."],
 ["Темперамент","Tempérament","Индивидуальные особенности эмоциональной и поведенческой реактивности."],
-["Характер","Caractère","Совокупность относительно устойчивых особенностей поведения."],
+["Характер","Caractère","Особенности поведения и отношения к окружающему миру."],
 ["Нейрон","Neurone","Клетка нервной системы, передающая информацию."],
-["Синапс","Synapse","Место передачи сигнала между клетками."],
-["Нейромедиатор","Neurotransmetteur","Химическое вещество, участвующее в передаче сигналов."],
+["Синапс","Synapse","Специализированное место передачи сигнала между клетками."],
+["Нейромедиатор","Neurotransmetteur","Химическое вещество, участвующее в передаче нервных сигналов."],
+["Нейропластичность","Neuroplasticité","Способность нервной системы изменяться под влиянием опыта."],
 ["Привязанность","Attachement","Эмоциональная связь между людьми."],
-["Тревожность","Anxiété","Состояние беспокойства и ожидания угрозы."],
+["Тревожность","Anxiété","Переживание беспокойства и ожидания возможной угрозы."],
 ["Стресс","Stress","Реакция организма на требования и нагрузки."],
-["Когниция","Cognition","Психические процессы получения и обработки информации."],
-["Подкрепление","Renforcement","Последствие поведения, влияющее на вероятность его повторения."],
+["Когниция","Cognition","Процессы получения, обработки и использования информации."],
+["Подкрепление","Renforcement","Последствие поведения, изменяющее вероятность его повторения."],
+["Научение","Apprentissage","Изменение знаний или поведения вследствие опыта."],
 ["Психотерапия","Psychothérapie","Профессиональная психологическая помощь."],
-["Диагностика","Diagnostic","Процесс оценки и определения состояния."],
+["Психопатология","Psychopathologie","Изучение психических расстройств и их проявлений."],
+["Диагностика","Diagnostic","Процесс клинической оценки и определения состояния."],
 ["Галлюцинация","Hallucination","Восприятие без соответствующего внешнего стимула."],
-["Когнитивное искажение","Distorsion cognitive","Систематическая ошибка в обработке информации."]
+["Когнитивное искажение","Distorsion cognitive","Систематическая ошибка в обработке информации."],
+["Самоэффективность","Sentiment d’efficacité personnelle","Убеждение человека в своей способности выполнить задачу."],
+["Привыкание","Habituation","Снижение реакции на повторяющийся стимул."]
 ];
 
-let completed = JSON.parse(localStorage.getItem("psychologyCompleted") || "[]");
+const quiz=[
+{q:"Что является предметом психологии?",a:["Только мозг человека","Поведение и психические процессы","Только психические заболевания","Исключительно эмоции"],correct:1,why:"Психология изучает поведение и широкий круг психических процессов: память, мышление, эмоции, восприятие и другие."},
+{q:"Что позволяет установить эксперимент при контроле условий?",a:["Только субъективное мнение","Причинные связи между переменными","Любые будущие события","Личность каждого участника"],correct:1,why:"Эксперимент позволяет оценивать причинные связи, если переменные и условия контролируются надлежащим образом."},
+{q:"Какой учёный связан с лабораторией экспериментальной психологии в Лейпциге?",a:["Зигмунд Фрейд","Карл Роджерс","Вильгельм Вундт","Альберт Бандура"],correct:2,why:"Вильгельм Вундт создал лабораторию экспериментальной психологии в 1879 году."},
+{q:"Какую функцию выполняет гиппокамп?",a:["Участвует в формировании памяти","Контролирует все эмоции","Является единственным центром речи","Производит все гормоны"],correct:0,why:"Гиппокамп играет важную роль в формировании определённых видов памяти и пространственной навигации."},
+{q:"Что такое нейропластичность?",a:["Полная неизменность мозга","Способность нервной системы изменяться","Разрушение всех нейронов","Отсутствие обучения"],correct:1,why:"Нейропластичность описывает изменения нервной системы под влиянием опыта, обучения и развития."},
+{q:"Что изучает когнитивная психология?",a:["Только наследственность","Обработку информации и познавательные процессы","Только социальные нормы","Только психические расстройства"],correct:1,why:"Когнитивная психология изучает внимание, память, мышление, язык и другие процессы обработки информации."},
+{q:"Что описывает модель Big Five?",a:["Пять типов психических расстройств","Пять измерений личностных черт","Пять стадий сна","Пять видов памяти"],correct:1,why:"Big Five — модель пяти широких измерений индивидуальных различий личности."},
+{q:"Кто разработал основы теории привязанности?",a:["Джон Боулби","Б. Ф. Скиннер","Вильгельм Вундт","Даниэль Канеман"],correct:0,why:"Джон Боулби сформулировал теоретические основы теории привязанности."},
+{q:"Что означает корреляция?",a:["Всегда доказанную причину","Связь между переменными","Полное отсутствие данных","Медицинский диагноз"],correct:1,why:"Корреляция описывает статистическую связь, но сама по себе не доказывает причинность."},
+{q:"Что такое доказательная практика?",a:["Использование только личной интуиции","Сочетание научных данных, экспертизы и особенностей человека","Применение одного метода ко всем","Отказ от оценки результатов"],correct:1,why:"Доказательная практика учитывает лучшие доступные исследования, профессиональную экспертизу и индивидуальные обстоятельства."}
+];
+
+let completed=JSON.parse(localStorage.getItem("pa_completed")||"[]");
+let quizAnswers={};
+let currentLesson=null;
 
 function renderFaculties(){
- document.getElementById("facultyGrid").innerHTML=faculties.map(f=>`
- <div class="card"><div class="number">${f[0]} / 08</div><h3>${f[1]}</h3><p>${f[2]}</p><button onclick="showFaculty('${f[1]}')">ИЗУЧАТЬ →</button></div>`).join("");
+document.getElementById("facultyGrid").innerHTML=faculties.map((f,i)=>{
+const count=lessons.filter(l=>l.faculty===i).length;
+const done=lessons.filter(l=>l.faculty===i&&completed.includes(l.id)).length;
+return `<div class="card"><div class="number">${f[0]} / 08</div><h3>${f[1]}</h3><p>${f[2]}</p><p>${done}/${count} лекций пройдено</p><button onclick="showFaculty(${i})">ОТКРЫТЬ ФАКУЛЬТЕТ →</button></div>`;
+}).join("");
 }
 
 function renderLessons(){
- document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`
- <div class="lesson"><div><strong>${l.title}</strong><small>${l.faculty} · ${l.time}</small></div>
- <button class="${completed.includes(i)?"done":""}" onclick="openLesson(${i})">${completed.includes(i)?"Пройдено ✓":"Читать →"}</button></div>`).join("");
- updateProgress();
+document.getElementById("lessonList").innerHTML=faculties.map((f,i)=>{
+const ls=lessons.filter(l=>l.faculty===i);
+return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="tag">${f[0]} · ${f[1]}</div>${ls.map(l=>`
+<div class="lesson-row"><div><strong>${l.title}</strong><small>${l.sections.length} разделов · ${l.time}</small></div><button class="small-btn ${completed.includes(l.id)?"done":""}" onclick="openLesson('${l.id}')">${completed.includes(l.id)?"Пройдено ✓":"Читать →"}</button></div>`).join("")}</div>`;
+}).join("");
+updateProgress();
 }
 
-function openLesson(i){
- const l=lessons[i];
- document.getElementById("readerTitle").textContent=l.title;
- document.getElementById("readerContent").innerHTML=l.content.map(p=>`<p>${p}</p>`).join("")+
- `<button class="btn" onclick="completeLesson(${i})">${completed.includes(i)?"Урок уже пройден":"Отметить как пройденный ✓"}</button>`;
- document.getElementById("reader").style.display="block";
- document.getElementById("reader").scrollIntoView({behavior:"smooth",block:"start"});
+function showFaculty(i){
+const l=lessons.find(x=>x.faculty===i);
+if(l)openLesson(l.id);
+}
+
+function openLesson(id){
+const l=lessons.find(x=>x.id===id);
+if(!l)return;
+currentLesson=id;
+document.getElementById("readerFaculty").textContent="Факультет "+faculties[l.faculty][0]+" · "+faculties[l.faculty][1];
+document.getElementById("readerTitle").textContent=l.title;
+document.getElementById("readerContent").innerHTML=l.sections.map((s,i)=>`
+<h3>${s[0]}</h3><p>${s[1].replace(/\n\n/g,"</p><p>")}</p>`).join("")+
+`<div class="callout"><strong>Вопрос для самостоятельного размышления</strong><br>Сформулируй своими словами главную идею этой лекции. Приведи один пример и подумай, какие ограничения есть у изученной теории.</div>
+<p class="muted">После прочтения попробуй ответить на вопросы теста и повторить ключевые термины.</p>`;
+document.getElementById("completeButton").textContent=completed.includes(id)?"Лекция пройдена ✓":"Отметить лекцию как пройденную ✓";
+document.getElementById("reader").style.display="block";
+document.getElementById("reader").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function closeReader(){document.getElementById("reader").style.display="none"}
 
-function completeLesson(i){
- if(!completed.includes(i))completed.push(i);
- localStorage.setItem("psychologyCompleted",JSON.stringify(completed));
- renderLessons();openLesson(i);
+function completeCurrent(){
+if(!currentLesson)return;
+if(!completed.includes(currentLesson))completed.push(currentLesson);
+localStorage.setItem("pa_completed",JSON.stringify(completed));
+renderLessons();
+renderFaculties();
+document.getElementById("completeButton").textContent="Лекция пройдена ✓";
 }
 
 function updateProgress(){
- const percent=Math.round(completed.length/lessons.length*100);
- document.getElementById("progressText").textContent=percent+"% завершено";
- document.getElementById("progressFill").style.width=percent+"%";
-}
-
-function showFaculty(name){
- const found=lessons.findIndex(l=>l.faculty===name);
- if(found>=0)openLesson(found);
- else{
- document.getElementById("readerTitle").textContent=name;
- document.getElementById("readerContent").innerHTML="<p>Материалы этого направления будут постепенно добавляться в учебную программу.</p><p>Используй научную библиотеку для самостоятельного изучения темы.</p>";
- document.getElementById("reader").style.display="block";
- document.getElementById("reader").scrollIntoView({behavior:"smooth"});
- }
+const percent=Math.round(completed.length/lessons.length*100);
+document.getElementById("progressText").textContent=percent+"% завершено";
+document.getElementById("progressFill").style.width=percent+"%";
+document.getElementById("progressDetail").textContent=completed.length+" из "+lessons.length+" лекций завершено.";
 }
 
 function renderTerms(){
- const q=document.getElementById("termSearch").value.toLowerCase().trim();
- const filtered=terms.filter(t=>t.join(" ").toLowerCase().includes(q));
- document.getElementById("termList").innerHTML=filtered.map(t=>`
- <div class="term"><div><strong>${t[0]}</strong><small>${t[2]}</small></div><em>${t[1]}</em></div>`).join("")||"<p class='muted'>Ничего не найдено.</p>";
+const q=document.getElementById("termSearch").value.toLowerCase().trim();
+const filtered=terms.filter(t=>t.join(" ").toLowerCase().includes(q));
+document.getElementById("termList").innerHTML=filtered.map(t=>`
+<div class="term"><div><strong>${t[0]}</strong><small>${t[2]}</small></div><em>${t[1]}</em></div>`).join("")||"<p class='muted'>Термин не найден.</p>";
+}
+
+function renderQuiz(){
+document.getElementById("quizContent").innerHTML=quiz.map((q,i)=>`
+<div class="quiz-question"><div class="tag">Вопрос ${i+1} / ${quiz.length}</div><p><strong>${q.q}</strong></p>
+${q.a.map((a,j)=>`<button class="answer ${quizAnswers[i]===j?(j===q.correct?"correct":"wrong"):""}" onclick="answerQuiz(${i},${j})">${String.fromCharCode(65+j)}. ${a}</button>`).join("")}
+<div class="explanation" id="explain${i}" style="${quizAnswers[i]!==undefined?"display:block":""}">${q.why}</div></div>`).join("");
+if(Object.keys(quizAnswers).length===quiz.length){
+const score=quiz.filter((q,i)=>quizAnswers[i]===q.correct).length;
+document.getElementById("quizResult").textContent=`Результат: ${score} из ${quiz.length}. ${score>=8?"Отличная работа!":score>=5?"Хорошее начало. Повтори темы, где были ошибки.":"Рекомендуем вернуться к лекциям и попробовать снова."}`;
+localStorage.setItem("pa_quiz_best",Math.max(score,Number(localStorage.getItem("pa_quiz_best")||0)));
+}else{
+document.getElementById("quizResult").textContent=`Отвечено: ${Object.keys(quizAnswers).length} из ${quiz.length}`;
+}
+}
+
+function answerQuiz(i,j){
+if(quizAnswers[i]!==undefined)return;
+quizAnswers[i]=j;
+renderQuiz();
+}
+
+function resetQuiz(){
+quizAnswers={};
+renderQuiz();
+document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
 }
 
 renderFaculties();
 renderLessons();
 renderTerms();
+renderQuiz();
 </script>
 </body>
 </html>
