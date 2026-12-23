@@ -3,335 +3,319 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171515">
 <title>Psychology Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f8f8f4;
-  --paper: #ffffff;
-  --ink: #292e2a;
-  --muted: #898e85;
-  --green: #788a72;
-  --line: #e8e9e2;
+  --bg:#171515; --panel:#211e1d; --panel2:#292423;
+  --text:#eee7dc; --muted:#a99d91; --gold:#bd9b65;
+  --wine:#743d46; --line:#403735; --green:#84977b;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Arial, sans-serif;
-  line-height: 1.65;
-}
-header {
-  height: 72px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-}
-.logo {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  letter-spacing: -1px;
-}
-.logo span { color: var(--green); }
-nav { display: flex; gap: 25px; }
-nav button {
-  background: none;
-  border: 0;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 13px;
-}
-nav button:hover { color: var(--green); }
-main {
-  max-width: 1050px;
-  margin: 65px auto;
-  padding: 0 25px;
-}
-.eyebrow {
-  color: var(--green);
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-h1,h2,h3 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  line-height: 1.2;
-}
-h1 { font-size: clamp(42px, 7vw, 75px); margin: 15px 0; }
-h2 { font-size: 34px; }
-h3 { font-size: 22px; }
-p { color: #777e75; }
-.hero {
-  padding: 45px 0 55px;
-  border-bottom: 1px solid var(--line);
-}
-.hero p { max-width: 480px; }
-.stats {
-  display: flex;
-  gap: 55px;
-  margin-top: 40px;
-}
-.stat strong {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 27px;
-  font-weight: normal;
-}
-.stat small { color: var(--muted); }
-.section { margin-top: 65px; }
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-.card {
-  padding: 24px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  cursor: pointer;
-  transition: .2s;
-}
-.card:hover {
-  border-color: var(--green);
-  transform: translateY(-3px);
-}
-.number { color: var(--green); font-size: 12px; }
-.card p { font-size: 13px; }
-.progress {
-  height: 3px;
-  background: var(--line);
-  margin-top: 20px;
-}
-.progress div {
-  height: 100%;
-  background: var(--green);
-}
-button.action {
-  background: var(--green);
-  color: white;
-  border: none;
-  padding: 12px 22px;
-  cursor: pointer;
-}
-input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid var(--line);
-  background: white;
-  font-size: 14px;
-  outline-color: var(--green);
-}
-.term {
-  display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
-  gap: 15px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-}
-.term span:nth-child(2) { color: var(--green); }
-.lesson {
-  max-width: 720px;
-  margin: auto;
-  background: white;
-  padding: 35px;
-  border: 1px solid var(--line);
-}
-.lesson h2 { font-size: 38px; }
-.visual {
-  background: #e9ede5;
-  padding: 35px;
-  text-align: center;
-  margin: 25px 0;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  color: #65745f;
-}
-footer {
-  padding: 35px;
-  text-align: center;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
-}
-[hidden] { display: none !important; }
-@media(max-width:700px) {
-  header { padding: 0 18px; }
-  nav { gap: 8px; }
-  nav button { font-size: 11px; }
-  main { margin: 35px auto; padding: 0 18px; }
-  .grid { grid-template-columns: repeat(2,1fr); }
-  .stats { gap: 25px; }
-  .term { grid-template-columns: 1fr 1fr; }
-  .term span:last-child { grid-column: 1/-1; }
-  .lesson { padding: 20px; }
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7}
+button,input{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#171515ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:'Playfair Display',serif;font-size:23px;color:var(--gold);letter-spacing:.5px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:440px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#171515 5%,#171515e8 50%,#17151580),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-inner{max-width:1200px;width:100%;margin:auto;padding:80px 24px}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.2}
+h1{font-size:clamp(42px,7vw,76px);max-width:720px;margin:20px 0}
+h1 span{color:var(--gold);font-style:italic}
+.hero p{color:#c4b8aa;max-width:570px;font-size:16px}
+.btn{display:inline-block;background:var(--wine);color:white;border:1px solid #92545d;padding:12px 22px;margin-top:18px;text-decoration:none;font-size:13px;letter-spacing:.5px}
+.btn:hover{background:#874b55}
+main{max-width:1200px;margin:auto;padding:55px 24px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+h2{font-size:34px;margin:8px 0}
+.section-head p,.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:22px;min-height:180px;transition:.2s}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.number{color:var(--gold);font-size:12px;letter-spacing:2px}
+.card h3{font-size:20px;margin:13px 0 8px}
+.card p{color:var(--muted);font-size:13px;margin:0}
+.card button{background:none;border:0;color:var(--gold);padding:14px 0 0;font-size:12px}
+.progress-wrap{background:var(--panel);padding:25px;border:1px solid var(--line);margin:35px 0}
+.progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.progress{height:5px;background:#423b37;margin-top:14px}
+.progress-fill{height:100%;background:var(--gold);width:0%;transition:.3s}
+.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:25px}
+.panel h3{font-size:23px;margin-top:0}
+.lesson{border-bottom:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.lesson:last-child{border:0}
+.lesson strong{font-size:14px;font-weight:500}
+.lesson small{display:block;color:var(--muted);font-size:12px}
+.lesson button,.term button{border:1px solid var(--line);background:transparent;color:var(--gold);padding:8px 12px;font-size:11px;white-space:nowrap}
+.lesson button.done{background:#354132;color:#c5d2bd;border-color:#53684e}
+.search{width:100%;background:#171515;border:1px solid var(--line);padding:13px;color:var(--text);outline:none;margin:10px 0 18px}
+.search:focus{border-color:var(--gold)}
+.term{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}
+.term strong{font-family:'Playfair Display',serif;font-size:17px}
+.term small{display:block;color:var(--muted);font-size:12px}
+.term em{color:var(--gold);font-size:13px;font-style:normal}
+.resources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.resource{padding:18px;background:var(--panel2);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.resource:hover{border-color:var(--gold)}
+.resource strong{display:block;font-family:'Playfair Display',serif;font-size:18px}
+.resource span{font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:35px 24px;text-align:center;color:var(--muted);font-size:12px}
+#reader{display:none;background:var(--panel);border:1px solid var(--gold);padding:30px;margin:25px 0}
+#reader h2{color:var(--gold)}
+#reader p{color:#d1c6b9}
+.close{float:right;background:none;color:var(--gold);border:1px solid var(--line);padding:7px 12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+@media(max-width:550px){.nav{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr 1fr}.card{padding:15px;min-height:165px}.hero-inner{padding:60px 22px}.resources{grid-template-columns:1fr}main{padding:40px 18px}.section-head{display:block}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">Psychology<span>.</span></div>
-  <nav>
-    <button onclick="show('home')">Главная</button>
-    <button onclick="show('courses')">Курсы</button>
-    <button onclick="show('dictionary')">Словарь</button>
-  </nav>
+  <div class="nav">
+    <div class="logo">Psychology Academy</div>
+    <nav>
+      <a href="#faculties">Факультеты</a>
+      <a href="#lectures">Лекции</a>
+      <a href="#dictionary">Словарь RU / FR</a>
+      <a href="#library">Библиотека</a>
+    </nav>
+  </div>
 </header>
 
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Your personal psychology library</div>
+    <h1>Изучай человека.<br><span>Понимай разум.</span></h1>
+    <p>Твоя личная академия психологии. Университетская программа, научные исследования, лекции и французская психологическая терминология — в одном пространстве.</p>
+    <a class="btn" href="#faculties">Начать обучение →</a>
+  </div>
+</section>
+
 <main>
-<section id="home">
-  <div class="hero">
-    <div class="eyebrow">Personal learning platform · 2026</div>
-    <h1>Understand<br>the mind.</h1>
-    <p>Изучай психологию последовательно. Исследуй человеческое сознание, поведение, эмоции и личность.</p>
-    <button class="action" onclick="show('courses')">Начать обучение →</button>
-    <div class="stats">
-      <div class="stat"><strong>09</strong><small>Направлений</small></div>
-      <div class="stat"><strong id="done">0</strong><small>Уроков пройдено</small></div>
-      <div class="stat"><strong>RU / FR</strong><small>Языка обучения</small></div>
-    </div>
-  </div>
+  <section class="progress-wrap">
+    <div class="progress-top"><span>Твой академический прогресс</span><strong id="progressText">0% завершено</strong></div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  </section>
 
-  <div class="section">
+  <section id="faculties">
     <div class="section-head">
-      <h2>Учебная программа</h2>
-      <span class="eyebrow">01 — 09</span>
+      <div><div class="eyebrow">Curriculum</div><h2>Факультеты</h2><p>Восемь направлений для фундаментального изучения психологии.</p></div>
     </div>
-    <div class="grid" id="home-courses"></div>
-  </div>
+    <div class="grid" id="facultyGrid"></div>
+  </section>
 
-  <div class="section">
-    <h2>Сегодняшняя мысль</h2>
-    <div class="card">
-      <div class="eyebrow">Psychology note · 001</div>
-      <h3>Понимание начинается с любопытства.</h3>
-      <p>Изучение психологии — это не поиск простых объяснений человеческого поведения, а умение задавать правильные вопросы.</p>
+  <section id="lectures" style="padding-top:65px">
+    <div class="section-head">
+      <div><div class="eyebrow">Study programme</div><h2>Лекционный зал</h2><p>Начни с основ и постепенно углубляй знания.</p></div>
     </div>
-  </div>
-</section>
+    <div id="reader">
+      <button class="close" onclick="closeReader()">Закрыть ✕</button>
+      <div class="eyebrow">Lecture notes</div>
+      <h2 id="readerTitle"></h2>
+      <div id="readerContent"></div>
+    </div>
+    <div class="columns">
+      <div class="panel">
+        <h3>Вводные лекции</h3>
+        <div id="lessonList"></div>
+      </div>
+      <div class="panel">
+        <h3>Как учиться эффективно</h3>
+        <p class="muted">Психология требует не только запоминания, но и критического мышления.</p>
+        <div class="lesson"><div><strong>01. Изучай понятия</strong><small>Понимай определения и теории.</small></div></div>
+        <div class="lesson"><div><strong>02. Ищи доказательства</strong><small>Читайте научные исследования.</small></div></div>
+        <div class="lesson"><div><strong>03. Повторяй материал</strong><small>Возвращайся к пройденным темам.</small></div></div>
+        <div class="lesson"><div><strong>04. Проверяй себя</strong><small>Используй тесты и карточки.</small></div></div>
+      </div>
+    </div>
+  </section>
 
-<section id="courses" hidden>
-  <div class="eyebrow">Curriculum</div>
-  <h1>Направления</h1>
-  <p>Выбери факультет, чтобы начать изучение.</p>
-  <div class="grid" id="course-list"></div>
-</section>
+  <section id="dictionary" style="padding-top:65px">
+    <div class="section-head">
+      <div><div class="eyebrow">Bilingual terminology</div><h2>Словарь психологии</h2><p>Основные психологические понятия на русском и французском.</p></div>
+    </div>
+    <div class="panel">
+      <input class="search" id="termSearch" placeholder="Поиск термина на русском или французском..." oninput="renderTerms()">
+      <div id="termList"></div>
+    </div>
+  </section>
 
-<section id="lesson" hidden>
-  <div class="eyebrow" id="lesson-label">FACULTY 01</div>
-  <div class="lesson">
-    <h2 id="lesson-title">Введение в психологию</h2>
-    <div class="visual" id="lesson-visual">THE HUMAN MIND</div>
-    <h3>Что мы изучаем?</h3>
-    <p id="lesson-text"></p>
-    <h3>Основные понятия</h3>
-    <div id="lesson-terms"></div>
-    <p>После изучения материала отметь урок как пройденный.</p>
-    <button class="action" onclick="completeLesson()">Отметить как изученное ✓</button>
-    <p><button onclick="show('courses')">← Вернуться к программе</button></p>
-  </div>
-</section>
-
-<section id="dictionary" hidden>
-  <div class="eyebrow">Bilingual terminology</div>
-  <h1>Словарь.</h1>
-  <p>Психологические термины на русском и французском.</p>
-  <input id="search" placeholder="Поиск термина / Rechercher..." oninput="renderTerms()">
-  <div style="margin-top:30px" id="terms"></div>
-</section>
+  <section id="library" style="padding-top:65px">
+    <div class="section-head">
+      <div><div class="eyebrow">Academic resources</div><h2>Научная библиотека</h2><p>Ресурсы для самостоятельного университетского обучения.</p></div>
+    </div>
+    <div class="resources">
+      <a class="resource" href="https://openstax.org/subjects/social-sciences" target="_blank"><strong>OpenStax</strong><span>Бесплатные учебники и академические материалы.</span></a>
+      <a class="resource" href="https://nobaproject.com/" target="_blank"><strong>Noba Project</strong><span>Модули по различным областям психологии.</span></a>
+      <a class="resource" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank"><strong>PubMed</strong><span>Научные публикации и медицинские исследования.</span></a>
+      <a class="resource" href="https://www.apa.org/" target="_blank"><strong>American Psychological Association</strong><span>Исследования, стандарты и профессиональные материалы.</span></a>
+      <a class="resource" href="https://www.cairn.info/" target="_blank"><strong>Cairn.info</strong><span>Франкоязычные научные публикации.</span></a>
+      <a class="resource" href="https://www.persee.fr/" target="_blank"><strong>Persée</strong><span>Французская научная библиотека.</span></a>
+    </div>
+  </section>
 </main>
 
 <footer>
-  PSYCHOLOGY ACADEMY · LEARN · EXPLORE · UNDERSTAND
+  PSYCHOLOGY ACADEMY · A SPACE FOR KNOWLEDGE AND DISCOVERY
 </footer>
 
 <script>
-const courses = [
-["Основы психологии","История, школы и научный метод.","FOUNDATIONS","01"],
-["Биологическая психология","Мозг, нейроны и нервная система.","BIOLOGICAL","02"],
-["Когнитивная психология","Память, внимание и мышление.","COGNITIVE","03"],
-["Психология личности","Темперамент, характер и идентичность.","PERSONALITY","04"],
-["Психология эмоций","Эмоции, привязанность и отношения.","EMOTIONS","05"],
-["Клиническая психология","Психические расстройства и диагностика.","CLINICAL","06"],
-["Психотерапия","Методы и направления терапии.","THERAPY","07"],
-["Психиатрия","Классификация и психофармакология.","PSYCHIATRY","08"],
-["Методы исследований","Научное мышление и статистика.","RESEARCH","09"]
+const faculties = [
+["01","Основы психологии","История, методы, школы и фундаментальные теории."],
+["02","Биологическая психология","Мозг, нервная система, гормоны и поведение."],
+["03","Когнитивная психология","Память, внимание, мышление и восприятие."],
+["04","Психология личности","Личность, темперамент, характер и индивидуальность."],
+["05","Эмоции и отношения","Эмоции, привязанность, любовь и социальное поведение."],
+["06","Клиническая психология","Психологические расстройства, диагностика и оценка."],
+["07","Психотерапия","Терапевтические подходы и методы психологической помощи."],
+["08","Психиатрия и психофармакология","Психические расстройства и действие лекарственных препаратов."]
+];
+
+const lessons = [
+{title:"Что такое психология?",faculty:"Основы психологии",time:"15 минут",content:[
+"Психология — это научная дисциплина, изучающая поведение, психические процессы и внутренний опыт человека.",
+"Она исследует такие явления, как память, эмоции, внимание, мышление, мотивация, личность и социальное взаимодействие.",
+"Современная психология опирается на научный метод: формулирование гипотез, наблюдение, эксперименты, анализ данных и воспроизводимость результатов.",
+"Психология не сводится к интуитивному пониманию людей. Её задача — проверять объяснения человеческого поведения с помощью систематических исследований."
+]},
+{title:"История психологической науки",faculty:"Основы психологии",time:"20 минут",content:[
+"Психология формировалась на пересечении философии, медицины и естественных наук.",
+"В конце XIX века Вильгельм Вундт организовал лабораторию экспериментальной психологии в Лейпциге. Это стало важной вехой в становлении психологии как самостоятельной науки.",
+"Структурализм пытался изучать элементы сознательного опыта. Функционализм исследовал назначение психических процессов.",
+"Позже появились бихевиоризм, гештальтпсихология, психоанализ, гуманистическая и когнитивная психология."
+]},
+{title:"Нервная система и поведение",faculty:"Биологическая психология",time:"25 минут",content:[
+"Нервная система обеспечивает получение информации, её обработку и координацию ответов организма.",
+"Центральная нервная система включает головной и спинной мозг. Периферическая нервная система соединяет их с органами и тканями.",
+"Нейроны передают сигналы посредством электрических импульсов и химической передачи в синапсах.",
+"Биологическая психология исследует, как работа мозга и нервной системы связана с поведением, эмоциями и познанием."
+]},
+{title:"Память и обучение",faculty:"Когнитивная психология",time:"20 минут",content:[
+"Память — это процессы кодирования, хранения и извлечения информации.",
+"Сенсорная память кратковременно удерживает информацию от органов чувств. Рабочая память помогает временно сохранять и обрабатывать сведения.",
+"Долговременная память включает декларативные и недекларативные формы.",
+"Обучение связано с изменением знаний или поведения в результате опыта. Повторение с интервалами и активное воспроизведение помогают закреплять материал."
+]},
+{title:"Теории личности",faculty:"Психология личности",time:"25 минут",content:[
+"Личность — относительно устойчивый комплекс характеристик, влияющих на мысли, эмоции и поведение человека.",
+"Теория черт описывает индивидуальные различия через устойчивые измерения. Одна из известных моделей — Большая пятёрка.",
+"Психодинамические теории уделяют внимание бессознательным процессам и внутренним конфликтам.",
+"Социально-когнитивные подходы рассматривают взаимодействие личностных факторов, поведения и окружающей среды."
+]},
+{title:"Эмоции и привязанность",faculty:"Эмоции и отношения",time:"20 минут",content:[
+"Эмоции — сложные реакции, включающие субъективное переживание, физиологические изменения и тенденции к действию.",
+"Эмоции помогают оценивать происходящее и адаптироваться к окружающей среде.",
+"Теория привязанности исследует формирование эмоциональных связей между людьми.",
+"Современные исследования рассматривают влияние социальных отношений на психологическое благополучие."
+]},
+{title:"Введение в клиническую психологию",faculty:"Клиническая психология",time:"25 минут",content:[
+"Клиническая психология изучает психологические аспекты психических расстройств, диагностики, профилактики и психологической помощи.",
+"Психологическая оценка может включать интервью, стандартизированные опросники и наблюдение.",
+"Диагностика требует профессиональной подготовки и учёта клинического контекста.",
+"Психологические симптомы нельзя надёжно оценить по одному признаку или интернет-тесту."
+]},
+{title:"Основы психотерапии",faculty:"Психотерапия",time:"25 минут",content:[
+"Психотерапия — профессиональная форма психологической помощи, основанная на научных подходах и терапевтическом взаимодействии.",
+"К основным направлениям относятся когнитивно-поведенческая терапия, психодинамическая терапия, гуманистические и системные подходы.",
+"Различные методы имеют разные теоретические основания и области применения.",
+"Эффективность терапии зависит от множества факторов, включая проблему, метод, качество терапевтического взаимодействия и особенности человека."
+]}
 ];
 
 const terms = [
-["Психология","Psychologie","Научное изучение поведения и психических процессов."],
-["Личность","Personnalité","Совокупность психологических характеристик человека."],
-["Память","Mémoire","Способность кодировать, хранить и извлекать информацию."],
-["Внимание","Attention","Избирательная концентрация психических ресурсов."],
+["Психология","Psychologie","Наука о поведении и психических процессах."],
+["Сознание","Conscience","Осознаваемый субъективный опыт."],
+["Бессознательное","Inconscient","Психические процессы вне осознанного доступа."],
+["Память","Mémoire","Процессы хранения и воспроизведения информации."],
+["Внимание","Attention","Избирательная направленность психической деятельности."],
 ["Восприятие","Perception","Организация и интерпретация сенсорной информации."],
-["Эмоция","Émotion","Комплексная реакция на значимые события."],
-["Темперамент","Tempérament","Индивидуальные особенности динамики психической деятельности."],
-["Самооценка","Estime de soi","Оценка человеком собственной значимости."],
+["Мышление","Pensée","Процесс обработки информации и построения выводов."],
+["Эмоция","Émotion","Комплекс субъективных и физиологических реакций."],
+["Мотивация","Motivation","Процессы, направляющие поведение к цели."],
+["Личность","Personnalité","Устойчивые характеристики индивидуального поведения."],
+["Темперамент","Tempérament","Индивидуальные особенности эмоциональной и поведенческой реактивности."],
+["Характер","Caractère","Совокупность относительно устойчивых особенностей поведения."],
+["Нейрон","Neurone","Клетка нервной системы, передающая информацию."],
+["Синапс","Synapse","Место передачи сигнала между клетками."],
+["Нейромедиатор","Neurotransmetteur","Химическое вещество, участвующее в передаче сигналов."],
 ["Привязанность","Attachement","Эмоциональная связь между людьми."],
-["Тревожность","Anxiété","Состояние беспокойства и ожидания возможной угрозы."],
-["Мышление","Pensée","Процесс обработки информации и решения задач."],
-["Идентичность","Identité","Представление человека о том, кем он является."]
+["Тревожность","Anxiété","Состояние беспокойства и ожидания угрозы."],
+["Стресс","Stress","Реакция организма на требования и нагрузки."],
+["Когниция","Cognition","Психические процессы получения и обработки информации."],
+["Подкрепление","Renforcement","Последствие поведения, влияющее на вероятность его повторения."],
+["Психотерапия","Psychothérapie","Профессиональная психологическая помощь."],
+["Диагностика","Diagnostic","Процесс оценки и определения состояния."],
+["Галлюцинация","Hallucination","Восприятие без соответствующего внешнего стимула."],
+["Когнитивное искажение","Distorsion cognitive","Систематическая ошибка в обработке информации."]
 ];
 
-let current = 0;
-let completed = JSON.parse(localStorage.getItem('completed') || '[]');
+let completed = JSON.parse(localStorage.getItem("psychologyCompleted") || "[]");
 
-function show(id) {
-  document.querySelectorAll('main section').forEach(s => s.hidden = true);
-  document.getElementById(id).hidden = false;
-  window.scrollTo(0,0);
+function renderFaculties(){
+ document.getElementById("facultyGrid").innerHTML=faculties.map(f=>`
+ <div class="card"><div class="number">${f[0]} / 08</div><h3>${f[1]}</h3><p>${f[2]}</p><button onclick="showFaculty('${f[1]}')">ИЗУЧАТЬ →</button></div>`).join("");
 }
-function makeCards(target) {
-  document.getElementById(target).innerHTML = courses.map((c,i) => `
-    <div class="card" onclick="openCourse(${i})">
-      <div class="number">${c[3]} / 09</div>
-      <h3>${c[0]}</h3>
-      <p>${c[1]}</p>
-      <div class="progress"><div style="width:${completed.includes(i)?100:0}%"></div></div>
-    </div>`).join('');
+
+function renderLessons(){
+ document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`
+ <div class="lesson"><div><strong>${l.title}</strong><small>${l.faculty} · ${l.time}</small></div>
+ <button class="${completed.includes(i)?"done":""}" onclick="openLesson(${i})">${completed.includes(i)?"Пройдено ✓":"Читать →"}</button></div>`).join("");
+ updateProgress();
 }
-function openCourse(i) {
-  current = i;
-  document.getElementById('lesson-label').textContent =
-    'FACULTY ' + courses[i][3];
-  document.getElementById('lesson-title').textContent = courses[i][0];
-  document.getElementById('lesson-visual').textContent = courses[i][2];
-  document.getElementById('lesson-text').textContent =
-    courses[i][1] + ' Здесь будет размещена полноценная лекция с научными объяснениями, примерами, схемами и дополнительной литературой.';
-  document.getElementById('lesson-terms').innerHTML =
-    terms.slice(i,i+3).map(t=>`<p><b>${t[0]}</b> — ${t[1]}<br>${t[2]}</p>`).join('');
-  show('lesson');
+
+function openLesson(i){
+ const l=lessons[i];
+ document.getElementById("readerTitle").textContent=l.title;
+ document.getElementById("readerContent").innerHTML=l.content.map(p=>`<p>${p}</p>`).join("")+
+ `<button class="btn" onclick="completeLesson(${i})">${completed.includes(i)?"Урок уже пройден":"Отметить как пройденный ✓"}</button>`;
+ document.getElementById("reader").style.display="block";
+ document.getElementById("reader").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function completeLesson() {
-  if(!completed.includes(current)) completed.push(current);
-  localStorage.setItem('completed',JSON.stringify(completed));
-  update();
-  alert('Прогресс сохранён. Продолжай обучение!');
+
+function closeReader(){document.getElementById("reader").style.display="none"}
+
+function completeLesson(i){
+ if(!completed.includes(i))completed.push(i);
+ localStorage.setItem("psychologyCompleted",JSON.stringify(completed));
+ renderLessons();openLesson(i);
 }
-function renderTerms() {
-  const q = document.getElementById('search').value.toLowerCase();
-  document.getElementById('terms').innerHTML = terms
-    .filter(t=>t.join(' ').toLowerCase().includes(q))
-    .map(t=>`<div class="term"><span>${t[0]}</span><span>${t[1]}</span><span>${t[2]}</span></div>`).join('');
+
+function updateProgress(){
+ const percent=Math.round(completed.length/lessons.length*100);
+ document.getElementById("progressText").textContent=percent+"% завершено";
+ document.getElementById("progressFill").style.width=percent+"%";
 }
-function update() {
-  document.getElementById('done').textContent = completed.length;
-  makeCards('home-courses');
-  makeCards('course-list');
+
+function showFaculty(name){
+ const found=lessons.findIndex(l=>l.faculty===name);
+ if(found>=0)openLesson(found);
+ else{
+ document.getElementById("readerTitle").textContent=name;
+ document.getElementById("readerContent").innerHTML="<p>Материалы этого направления будут постепенно добавляться в учебную программу.</p><p>Используй научную библиотеку для самостоятельного изучения темы.</p>";
+ document.getElementById("reader").style.display="block";
+ document.getElementById("reader").scrollIntoView({behavior:"smooth"});
+ }
 }
-update();
+
+function renderTerms(){
+ const q=document.getElementById("termSearch").value.toLowerCase().trim();
+ const filtered=terms.filter(t=>t.join(" ").toLowerCase().includes(q));
+ document.getElementById("termList").innerHTML=filtered.map(t=>`
+ <div class="term"><div><strong>${t[0]}</strong><small>${t[2]}</small></div><em>${t[1]}</em></div>`).join("")||"<p class='muted'>Ничего не найдено.</p>";
+}
+
+renderFaculties();
+renderLessons();
 renderTerms();
 </script>
 </body>
