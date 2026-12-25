@@ -1,103 +1,235 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171515">
 <title>Psychology Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#171515;--panel:#211e1d;--panel2:#292423;
---text:#eee7dc;--muted:#a99d91;--gold:#bd9b65;
---wine:#743d46;--line:#403735;--green:#84977b;
+--bg:#080613;
+--panel:#110d20;
+--panel2:#19132d;
+--text:#f2ecff;
+--muted:#aaa0c5;
+--purple:#bd83ff;
+--purple2:#7435c7;
+--blue:#6cbbff;
+--gold:#e4c5ff;
+--line:#39245e;
+--green:#8ce4c5;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.75}
+body{
+margin:0;
+background:
+radial-gradient(ellipse at 75% 5%,#32104c55,transparent 35%),
+radial-gradient(ellipse at 5% 55%,#112b5a35,transparent 40%),
+var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+line-height:1.75;
+}
 button,input{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:20;background:#171515ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{max-width:1250px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-family:'Playfair Display',serif;font-size:23px;color:var(--gold)}
-nav{display:flex;gap:19px;flex-wrap:wrap}
-nav a{font-size:12px;color:var(--muted);text-decoration:none}
-nav a:hover{color:var(--gold)}
-.hero{min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,#171515 5%,#171515e8 60%,#17151590),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero-inner{max-width:1250px;width:100%;margin:auto;padding:75px 24px}
-.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:10px;font-weight:700}
+a{color:inherit}
+header{
+position:sticky;top:0;z-index:50;
+background:#080613eF;
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line);
+}
+.nav{
+max-width:1300px;margin:auto;padding:15px 25px;
+display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.logo{
+font-family:'Playfair Display',serif;
+font-size:23px;color:var(--gold);
+letter-spacing:1px;
+text-shadow:0 0 20px #a04dff70;
+}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{
+font-size:12px;color:var(--muted);
+text-decoration:none;transition:.2s;
+}
+nav a:hover{color:var(--purple)}
+.hero{
+min-height:600px;display:flex;align-items:center;
+background:
+linear-gradient(90deg,#080613 0%,#080613e8 40%,#08061350 100%),
+url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1800&q=90') 75% center/cover no-repeat;
+border-bottom:1px solid var(--line);
+}
+.hero-inner{max-width:1300px;width:100%;margin:auto;padding:90px 25px}
+.eyebrow{
+color:var(--purple);font-size:10px;
+letter-spacing:3px;text-transform:uppercase;font-weight:700;
+}
 h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:500;line-height:1.25}
-h1{font-size:clamp(43px,7vw,76px);max-width:760px;margin:18px 0}
-h1 span{color:var(--gold);font-style:italic}
-.hero p{color:#c4b8aa;max-width:620px}
-.btn{display:inline-block;background:var(--wine);color:white;border:1px solid #92545d;padding:11px 20px;margin-top:12px;text-decoration:none;font-size:12px}
-.btn:hover{background:#874b55}
-main{max-width:1250px;margin:auto;padding:45px 24px}
-section{scroll-margin-top:90px}
-.section-head{margin-bottom:25px}
-h2{font-size:34px;margin:6px 0}
+h1{font-size:clamp(44px,7vw,82px);max-width:800px;margin:20px 0}
+h1 span{color:#d5aaff;font-style:italic;text-shadow:0 0 25px #a044ff70}
+.hero p{color:#c7badb;max-width:650px;font-size:15px}
+.btn{
+display:inline-block;padding:12px 22px;margin-top:15px;
+background:linear-gradient(120deg,#7639c5,#402078);
+border:1px solid #a76bff;color:white;
+text-decoration:none;font-size:12px;
+box-shadow:0 0 25px #8035dc45;
+transition:.2s;
+}
+.btn:hover{box-shadow:0 0 35px #a44cff80;transform:translateY(-2px)}
+main{max-width:1300px;margin:auto;padding:45px 25px}
+section{scroll-margin-top:100px}
+.section-head{margin-bottom:28px}
+h2{font-size:clamp(28px,4vw,39px);margin:7px 0}
 h3{font-size:23px}
 .muted{color:var(--muted);font-size:13px}
-.progress-wrap{background:var(--panel);padding:22px;border:1px solid var(--line);margin:25px 0 45px}
+.progress-wrap,.panel{
+background:linear-gradient(145deg,#17102b,#0d0a19);
+border:1px solid var(--line);
+box-shadow:0 12px 35px #0005;
+}
+.progress-wrap{padding:22px;margin:25px 0 55px}
 .progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-.progress{height:5px;background:#423b37;margin-top:12px}
-.progress-fill{height:100%;background:var(--gold);width:0;transition:.3s}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.25s}
-.card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.card-art{height:190px;background:#26201e;overflow:hidden;position:relative}
-.card-art svg{width:100%;height:100%;display:block}
+.progress{height:5px;background:#302342;margin-top:12px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#7837c8,#d6a5ff);transition:.3s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{
+background:linear-gradient(145deg,#17102a,#0c0918);
+border:1px solid var(--line);overflow:hidden;
+transition:.25s;cursor:pointer;
+}
+.card:hover{transform:translateY(-5px);border-color:#ad70ff;box-shadow:0 0 30px #8539dc35}
+.card-art{height:190px;overflow:hidden;background:#100b20}
+.card-art img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .card-art img{transform:scale(1.06)}
 .card-info{padding:18px}
-.number{color:var(--gold);font-size:11px;letter-spacing:2px}
-.card h3{font-size:19px;margin:10px 0 6px}
-.card p{color:var(--muted);font-size:12px;line-height:1.6}
-.card button{background:none;border:0;color:var(--gold);padding:10px 0 0;font-size:11px}
-.card button:hover{color:white}
-.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.panel{background:var(--panel);border:1px solid var(--line);padding:24px;margin-bottom:15px}
+.number{color:var(--purple);font-size:11px;letter-spacing:2px}
+.card h3{font-size:19px;margin:10px 0 7px}
+.card p{color:var(--muted);font-size:12px;line-height:1.65}
+.card button{
+background:none;border:0;color:var(--gold);
+padding:10px 0 0;font-size:11px;letter-spacing:1px;
+}
+.columns{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
+.panel{padding:24px;margin-bottom:16px}
 .panel h3{margin-top:0}
-.lesson-row{border-bottom:1px solid var(--line);padding:15px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.lesson-row{
+border-bottom:1px solid var(--line);
+padding:15px 0;display:flex;
+justify-content:space-between;align-items:center;gap:15px;
+}
 .lesson-row:last-child{border:0}
 .lesson-row strong{font-size:13px;font-weight:500}
 .lesson-row small{display:block;color:var(--muted);font-size:11px}
-.small-btn{border:1px solid var(--line);background:transparent;color:var(--gold);padding:8px 12px;font-size:11px;white-space:nowrap}
-.small-btn.done{background:#354132;color:#c5d2bd}
-#reader{display:none;background:var(--panel);border:1px solid var(--gold);padding:clamp(18px,4vw,38px);margin:25px 0}
-#reader h2{font-size:34px;color:var(--gold);max-width:850px}
-#reader h3{font-size:23px;margin-top:30px}
-#reader p{color:#d1c6b9}
-.close{float:right;background:none;color:var(--gold);border:1px solid var(--line);padding:7px 12px}
-.callout{border-left:3px solid var(--gold);background:#29231f;padding:15px 18px;margin:20px 0;color:#d7c8b3}
-.visual-box{background:#282321;border:1px solid #514438;margin:24px 0;padding:16px}
+.small-btn{
+border:1px solid var(--line);background:#17102a;
+color:var(--gold);padding:8px 12px;font-size:11px;white-space:nowrap;
+}
+.small-btn:hover{border-color:var(--purple)}
+.small-btn.done{color:var(--green);border-color:#4b806c}
+#reader{
+display:none;background:linear-gradient(145deg,#120d24,#090714);
+border:1px solid #8e4de0;padding:clamp(18px,4vw,42px);
+margin:30px 0;box-shadow:0 0 45px #7836c52a;
+}
+#reader h2{color:#dfbaff;font-size:clamp(28px,4vw,40px);max-width:900px}
+#reader h3{color:#dfc4ff;font-size:24px;margin:34px 0 12px}
+#reader p{color:#d6cde8;font-size:14px;line-height:1.9}
+.close{
+float:right;background:none;color:var(--purple);
+border:1px solid var(--line);padding:8px 13px;
+}
+.callout{
+border-left:3px solid #bd83ff;
+background:linear-gradient(100deg,#291443,#151027);
+padding:18px 20px;margin:25px 0;color:#e5d7fa;
+}
+.lesson-photo{
+margin:30px 0 36px;
+display:grid;grid-template-columns:1.2fr .8fr;
+background:#0b0818;border:1px solid #593783;
+box-shadow:0 15px 45px #0008,0 0 28px #8539dc30;
+overflow:hidden;
+}
+.lesson-photo img{width:100%;height:290px;object-fit:cover;display:block}
+.lesson-photo figcaption{
+padding:25px;display:flex;flex-direction:column;
+justify-content:center;color:#cfc2e8;font-size:13px;
+background:linear-gradient(145deg,#211238,#0b0918);
+}
+.lesson-photo strong{
+font-family:'Playfair Display',serif;
+font-size:22px;color:#e6caff;font-weight:500;margin-bottom:9px;
+}
+.photo-index{color:#b77aff;font-size:9px;letter-spacing:2px;margin-bottom:10px}
+.visual-box{
+margin:25px 0;padding:18px;
+background:radial-gradient(ellipse at center,#24123d,#0b0918);
+border:1px solid #56327d;
+box-shadow:inset 0 0 35px #702fc51c;
+}
 .visual-box svg{width:100%;height:auto;max-height:300px;display:block}
-.visual-caption{text-align:center;color:var(--muted);font-size:11px;margin-top:10px}
-.diagram-label{font-family:'DM Sans',sans-serif;font-size:12px;fill:#eee7dc}
-.diagram-gold{fill:#bd9b65}
-.diagram-line{stroke:#bd9b65;stroke-width:1.5;fill:none}
-.search{width:100%;background:#171515;border:1px solid var(--line);padding:13px;color:var(--text);outline:none;margin:10px 0 18px}
-.search:focus{border-color:var(--gold)}
+.visual-caption{text-align:center;color:#b9a5d6;font-size:11px;margin-top:12px}
+.diagram-label{font-family:Arial,sans-serif;font-size:12px;fill:#f4eaff}
+.diagram-line{stroke:#c18aff;stroke-width:1.5;fill:none}
+.search{
+width:100%;background:#0b0918;border:1px solid #4b2c77;
+padding:13px;color:var(--text);outline:none;margin:10px 0 18px;
+}
+.search:focus{border-color:var(--purple)}
 .term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.term{background:#292423;border:1px solid var(--line);padding:15px}
+.term{background:#17112a;border:1px solid var(--line);padding:16px}
 .term strong{font-family:'Playfair Display',serif;font-size:17px}
-.term em{display:block;color:var(--gold);font-style:normal;font-size:13px}
+.term em{display:block;color:#d4a9ff;font-style:normal;font-size:13px}
 .term small{display:block;color:var(--muted);font-size:11px;margin-top:7px}
-.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.resource{padding:18px;background:var(--panel2);border:1px solid var(--line);text-decoration:none;color:var(--text)}
-.resource:hover{border-color:var(--gold)}
-.resource strong{display:block;font-family:'Playfair Display',serif;font-size:18px}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.resource{
+padding:19px;background:#17112a;border:1px solid var(--line);
+text-decoration:none;transition:.2s;
+}
+.resource:hover{border-color:var(--purple);transform:translateY(-3px)}
+.resource strong{display:block;font-family:'Playfair Display',serif;font-size:18px;color:#e8d6ff}
 .resource span{font-size:11px;color:var(--muted)}
-.quiz-question{padding:17px 0;border-bottom:1px solid var(--line)}
+.quiz-question{padding:18px 0;border-bottom:1px solid var(--line)}
 .quiz-question p{font-size:14px}
-.answer{display:block;width:100%;text-align:left;background:#292423;color:var(--text);border:1px solid var(--line);padding:10px 13px;margin:7px 0;font-size:12px}
-.answer:hover{border-color:var(--gold)}
-.answer.correct{border-color:var(--green);background:#283027}
-.answer.wrong{border-color:#a45b61;background:#382326}
-.explanation{display:none;color:var(--muted);font-size:12px;padding:7px 0}
+.answer{
+display:block;width:100%;text-align:left;
+background:#17112a;color:var(--text);
+border:1px solid var(--line);padding:11px 14px;
+margin:7px 0;font-size:12px;
+}
+.answer:hover{border-color:var(--purple)}
+.answer.correct{border-color:var(--green);background:#1b302c}
+.answer.wrong{border-color:#a45b83;background:#38202f}
+.explanation{display:none;color:var(--muted);font-size:12px;padding:8px 0}
 footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;color:var(--muted);font-size:11px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.resources{grid-template-columns:repeat(2,1fr)}.term-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.nav{align-items:flex-start;flex-direction:column}nav{gap:12px}.grid{grid-template-columns:1fr 1fr}.card-art{height:135px}.card-info{padding:13px}.card h3{font-size:16px}.hero-inner{padding:55px 20px}main{padding:35px 17px}.resources,.term-grid{grid-template-columns:1fr}.lesson-row{align-items:flex-start}}
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.columns{grid-template-columns:1fr}
+.resources{grid-template-columns:repeat(2,1fr)}
+.term-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.nav{align-items:flex-start;flex-direction:column}
+nav{gap:12px}
+.grid{grid-template-columns:1fr 1fr}
+.card-art{height:135px}
+.card-info{padding:13px}
+.card h3{font-size:16px}
+.hero-inner{padding:55px 20px}
+main{padding:35px 17px}
+.resources,.term-grid{grid-template-columns:1fr}
+.lesson-row{align-items:flex-start}
+.lesson-photo{grid-template-columns:1fr}
+.lesson-photo img{height:220px}
+.lesson-photo figcaption{padding:18px}
+}
 </style>
 </head>
 
@@ -117,16 +249,19 @@ footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;colo
 
 <section class="hero">
 <div class="hero-inner">
-<div class="eyebrow">Your personal psychology university</div>
+<div class="eyebrow">Your personal psychology university · 2026</div>
 <h1>Изучай человека.<br><span>Понимай разум.</span></h1>
-<p>Самостоятельное университетское образование в области психологии: научные теории, анатомические иллюстрации, схемы, исследования и академическая терминология.</p>
+<p>Твоя личная академия психологии. Изучай мозг, поведение, личность, эмоции и психические процессы через научные лекции, визуальные материалы и исследования.</p>
 <a class="btn" href="#faculties">Открыть учебную программу →</a>
 </div>
 </section>
 
 <main>
 <div class="progress-wrap">
-<div class="progress-top"><span>Твой академический прогресс</span><strong id="progressText">0% завершено</strong></div>
+<div class="progress-top">
+<span>Твой академический прогресс</span>
+<strong id="progressText">0% завершено</strong>
+</div>
 <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
 <p class="muted" id="progressDetail">Начни с первой лекции, чтобы отслеживать обучение.</p>
 </div>
@@ -135,17 +270,18 @@ footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;colo
 <div class="section-head">
 <div class="eyebrow">Curriculum · 8 departments</div>
 <h2>Факультеты академии</h2>
-<p class="muted">Каждое направление сопровождается собственной научной иллюстрацией.</p>
+<p class="muted">Восемь направлений, которые постепенно познакомят тебя с психологией — от истории науки до клинической практики.</p>
 </div>
 <div class="grid" id="facultyGrid"></div>
 </section>
 
-<section id="lectures" style="padding-top:60px">
+<section id="lectures" style="padding-top:65px">
 <div class="section-head">
 <div class="eyebrow">Academic courses</div>
 <h2>Лекционный зал</h2>
 <p class="muted">Теория, научные концепции, визуальные схемы и самостоятельная работа.</p>
 </div>
+
 <div id="reader">
 <button class="close" onclick="closeReader()">Закрыть ✕</button>
 <div class="eyebrow" id="readerFaculty"></div>
@@ -153,6 +289,7 @@ footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;colo
 <div id="readerContent"></div>
 <button class="btn" id="completeButton" onclick="completeCurrent()">Отметить лекцию как пройденную ✓</button>
 </div>
+
 <div class="columns">
 <div class="panel">
 <h3>Учебная программа</h3>
@@ -168,13 +305,13 @@ footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;colo
 </div>
 <div class="panel">
 <h3>Принцип академии</h3>
-<p class="muted">Изображения и схемы здесь — инструменты обучения. Они помогают связывать абстрактные понятия с визуальными образами, но не заменяют научное объяснение.</p>
+<p class="muted">Психология — наука, а не набор популярных психологических советов. Здесь мы отделяем проверенные данные от гипотез, теорий и упрощений.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section id="quiz" style="padding-top:55px">
+<section id="quiz" style="padding-top:60px">
 <div class="section-head">
 <div class="eyebrow">Knowledge assessment</div>
 <h2>Проверка знаний</h2>
@@ -187,11 +324,11 @@ footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;colo
 </div>
 </section>
 
-<section id="dictionary" style="padding-top:55px">
+<section id="dictionary" style="padding-top:60px">
 <div class="section-head">
 <div class="eyebrow">Bilingual terminology</div>
 <h2>Психологический словарь</h2>
-<p class="muted">Карточки терминов на русском и французском языках.</p>
+<p class="muted">Основные понятия на русском и французском языках.</p>
 </div>
 <div class="panel">
 <input class="search" id="termSearch" placeholder="Поиск на русском или французском..." oninput="renderTerms()">
@@ -199,11 +336,11 @@ footer{border-top:1px solid var(--line);padding:35px 20px;text-align:center;colo
 </div>
 </section>
 
-<section id="library" style="padding-top:55px">
+<section id="library" style="padding-top:60px">
 <div class="section-head">
 <div class="eyebrow">Scientific resources</div>
 <h2>Научная библиотека</h2>
-<p class="muted">Учебники, научные статьи и франкоязычные академические источники.</p>
+<p class="muted">Учебники, научные статьи и академические источники.</p>
 </div>
 <div class="resources">
 <a class="resource" href="https://openstax.org/subjects/social-sciences" target="_blank"><strong>OpenStax</strong><span>Бесплатные учебники, в том числе по психологии.</span></a>
@@ -226,86 +363,29 @@ PSYCHOLOGY ACADEMY · KNOWLEDGE · SCIENCE · HUMAN MIND
 </footer>
 
 <script>
-const faculties=[
-["Основы психологии","История, методы исследования, школы и фундаментальные концепции.","book"],
-["Биологическая психология","Мозг, нейроны, нервная система, гормоны и поведение.","brain"],
-["Когнитивная психология","Память, внимание, мышление, восприятие и язык.","mind"],
-["Психология личности","Теории личности, индивидуальные различия и развитие.","person"],
-["Эмоции и отношения","Эмоции, привязанность и социальное поведение.","heart"],
-["Клиническая психология","Психопатология, оценка и психологическая помощь.","clinical"],
-["Психотерапия","Терапевтические школы, методы и доказательная практика.","therapy"],
-["Психиатрия и психофармакология","Психические расстройства, нейробиология и фармакология.","medicine"]
-];
+const brainPhoto="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1400&q=90";
+const neuronPhoto="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1400&q=90";
+const mindPhoto="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1400&q=90";
+const abstractPhoto="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=90";
 
-function art(type){
-const start=`<svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#bd9b65" opacity=".22"/></pattern></defs><rect width="340" height="190" fill="#26201e"/><rect width="340" height="190" fill="url(#dots)"/><g stroke="#bd9b65" fill="none" stroke-width="1.3" opacity=".9">`;
-const end=`</g><g fill="#bd9b65" font-family="Georgia" font-size="9" opacity=".8"><text x="12" y="178">PSYCHOLOGY ACADEMY</text><text x="285" y="178">FIG. 0${faculties.findIndex(f=>f[2]===type)+1}</text></g></svg>`;
-let drawing="";
-if(type==="book")drawing=`
-<path d="M75 48 Q120 33 170 53 Q220 33 265 48 L265 145 Q215 128 170 150 Q125 128 75 145Z"/>
-<path d="M170 53 L170 150 M87 65 Q125 54 151 68 M87 83 Q125 72 151 86 M87 101 Q125 90 151 104 M190 68 Q228 54 253 65 M190 86 Q228 72 253 83 M190 104 Q228 90 253 101"/>
-<path d="M155 40 Q170 27 185 40 M65 40 L275 40" opacity=".5"/>
-<circle cx="170" cy="23" r="7"/><path d="M170 30 V42"/>
-`;
-if(type==="brain")drawing=`
-<path d="M170 39 C140 15 105 35 108 65 C78 68 82 110 107 117 C101 145 133 159 154 139 C164 155 177 155 187 139 C211 159 241 145 233 117 C260 106 255 69 230 65 C235 35 200 15 170 39Z"/>
-<path d="M170 39 V143 M140 44 Q119 55 133 77 Q111 91 135 107 Q120 126 151 137 M198 43 Q220 55 206 77 Q230 91 205 107 Q220 126 189 137"/>
-<path d="M117 88 Q147 77 163 94 M176 94 Q203 77 225 88 M150 119 Q170 107 190 119"/>
-<path d="M170 142 V162 M150 162 H190"/>
-<circle cx="170" cy="91" r="3" fill="#bd9b65"/>
-`;
-if(type==="mind")drawing=`
-<rect x="90" y="35" width="160" height="110" rx="8"/>
-<path d="M115 60 H225 M115 80 H200 M115 100 H215 M115 120 H180"/>
-<circle cx="105" cy="60" r="5" fill="#bd9b65"/><circle cx="105" cy="80" r="5"/><circle cx="105" cy="100" r="5"/><circle cx="105" cy="120" r="5"/>
-<path d="M75 90 H90 M250 90 H270 M260 80 L270 90 L260 100"/>
-<path d="M150 25 V35 M190 25 V35 M150 145 V158 M190 145 V158"/>
-<circle cx="170" cy="90" r="22" stroke-dasharray="3 4"/>
-`;
-if(type==="person")drawing=`
-<circle cx="170" cy="48" r="22"/>
-<path d="M130 145 Q130 90 170 85 Q210 90 210 145Z"/>
-<path d="M170 26 V10 M148 48 H130 M192 48 H210 M170 70 V85"/>
-<circle cx="170" cy="115" r="11"/>
-<path d="M170 104 L170 126 M159 115 H181"/>
-<path d="M90 90 Q70 55 100 35 M250 90 Q270 55 240 35" opacity=".6"/>
-`;
-if(type==="heart")drawing=`
-<path d="M170 145 C145 123 90 85 105 55 C119 27 153 38 170 63 C187 38 221 27 235 55 C250 85 195 123 170 145Z"/>
-<path d="M110 90 H140 L153 68 L173 112 L188 83 L199 90 H230"/>
-<circle cx="170" cy="90" r="52" stroke-dasharray="3 5" opacity=".5"/>
-`;
-if(type==="clinical")drawing=`
-<path d="M170 28 C130 28 111 60 120 92 C125 116 145 124 170 124 C195 124 215 116 220 92 C229 60 210 28 170 28Z"/>
-<path d="M170 28 V124 M130 54 Q150 68 170 58 Q190 68 210 54 M122 90 Q145 80 170 93 Q195 80 218 90"/>
-<path d="M145 124 L145 148 H195 L195 124"/>
-<path d="M155 148 V160 M185 148 V160 M135 160 H205"/>
-<circle cx="170" cy="78" r="7"/>
-`;
-if(type==="therapy")drawing=`
-<circle cx="130" cy="68" r="18"/><circle cx="210" cy="68" r="18"/>
-<path d="M95 145 Q95 100 130 100 Q165 100 165 145 M175 145 Q175 100 210 100 Q245 100 245 145"/>
-<path d="M148 55 Q170 35 192 55 M148 85 Q170 105 192 85"/>
-<path d="M170 42 V23 M160 30 L170 20 L180 30"/>
-<path d="M100 155 H240"/>
-`;
-if(type==="medicine")drawing=`
-<path d="M135 40 L205 40 Q220 40 220 55 L220 132 Q220 147 205 147 L135 147 Q120 147 120 132 L120 55 Q120 40 135 40Z"/>
-<path d="M120 78 H220 M170 40 V78"/>
-<path d="M155 108 H185 M170 93 V123"/>
-<circle cx="170" cy="108" r="25" stroke-dasharray="3 4"/>
-<path d="M90 40 V145 M82 50 H98 M82 135 H98 M250 40 V145 M242 50 H258 M242 135 H258"/>
-`;
-return start+drawing+end;
-}
+const faculties=[
+["Основы психологии","История науки, методы исследования, психологические школы и фундаментальные концепции.","book","https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85"],
+["Биологическая психология","Мозг, нейроны, нервная система, гормоны и биологические основы поведения.","brain",brainPhoto],
+["Когнитивная психология","Память, внимание, мышление, восприятие, язык и принятие решений.","mind",neuronPhoto],
+["Психология личности","Теории личности, индивидуальные различия, темперамент и развитие.","person",abstractPhoto],
+["Эмоции и отношения","Эмоции, привязанность, эмпатия и социальное поведение.","heart",neuronPhoto],
+["Клиническая психология","Психопатология, психологическая оценка и научные подходы к помощи.","clinical",brainPhoto],
+["Психотерапия","Терапевтические школы, методы и доказательная практика.","therapy",abstractPhoto],
+["Психиатрия и психофармакология","Психические расстройства, нейробиология и фармакология.","medicine",brainPhoto]
+];
 
 const lessons=[
 {id:"l1",faculty:0,title:"Психология как научная дисциплина",time:"35 минут",visual:"book",sections:[
-["1. Определение психологии","Психология — научная дисциплина, изучающая поведение и психические процессы. К психическим процессам относят восприятие, память, внимание, мышление, эмоции и мотивацию.\n\nПоведение — наблюдаемые действия и реакции организма. Психические процессы не всегда можно наблюдать непосредственно, поэтому исследователи изучают их через эксперименты, самоотчёты, физиологические показатели и поведенческие данные.\n\nПсихология исследует человека на биологическом, индивидуальном, межличностном и социально-культурном уровнях."],
+["1. Что изучает психология","Психология — научная дисциплина, изучающая поведение и психические процессы. К психическим процессам относят восприятие, память, внимание, мышление, эмоции и мотивацию.\n\nПоведение — наблюдаемые действия и реакции организма. Психические процессы не всегда можно наблюдать непосредственно, поэтому исследователи изучают их через эксперименты, самоотчёты, физиологические показатели и поведенческие данные.\n\nПсихология исследует человека на биологическом, индивидуальном, межличностном и социально-культурном уровнях."],
 ["2. Научный метод","Исследование начинается с вопроса и проверяемой гипотезы. Затем выбирается метод: наблюдение, эксперимент, опрос, корреляционное исследование или анализ данных.\n\nВ эксперименте исследователь изменяет независимую переменную и измеряет зависимую. При надлежащем контроле условий это помогает оценивать причинные связи.\n\nКорреляция показывает статистическую связь между переменными, но сама по себе не доказывает причинность. Возможны обратная причинность и влияние третьего фактора."],
 ["3. Основные методы","Эксперимент позволяет проверять гипотезы о причинных отношениях. Наблюдение помогает изучать поведение в естественной или специально организованной ситуации.\n\nОпросы и интервью исследуют переживания и установки, но результаты могут зависеть от формулировок вопросов и социальной желательности.\n\nПсихометрические методы измеряют психологические характеристики. Надёжность связана с устойчивостью измерения, валидность — с тем, действительно ли инструмент измеряет заявленный конструкт."],
 ["4. Основные школы","Бихевиоризм изучает наблюдаемое поведение и закономерности научения. Психоаналитическая традиция подчёркивает роль бессознательных процессов и внутренних конфликтов.\n\nГештальтпсихология исследует организацию восприятия. Гуманистическая психология обращает внимание на субъективный опыт и личностный рост.\n\nКогнитивная психология изучает обработку информации, память, внимание, язык и принятие решений."],
-["5. Этические принципы","Исследования с участием людей должны учитывать информированное согласие, конфиденциальность, право отказаться от участия и минимизацию возможного вреда.\n\nИсследователь обязан честно сообщать результаты, не подгонять данные под желаемую гипотезу и раскрывать ограничения работы."]
+["5. Этика исследования","Исследования с участием людей должны учитывать информированное согласие, конфиденциальность, право отказаться от участия и минимизацию возможного вреда.\n\nИсследователь обязан честно сообщать результаты, не подгонять данные под желаемую гипотезу и раскрывать ограничения работы."]
 ]},
 {id:"l2",faculty:0,title:"История психологии и великие школы",time:"40 минут",visual:"book",sections:[
 ["1. Философские истоки","Вопросы о сознании, знании и природе человека обсуждались задолго до появления экспериментальной психологии. Декарт исследовал проблему отношений тела и разума, а Джон Локк развивал эмпирическую традицию, согласно которой знания формируются через опыт."],
@@ -326,39 +406,36 @@ const lessons=[
 ["1. Когнитивные процессы","Когнитивная психология изучает получение, преобразование, хранение и использование информации. К ним относятся восприятие, внимание, память, язык, мышление и принятие решений.\n\nЭти процессы взаимосвязаны: внимание влияет на обработку информации, а знания из долговременной памяти помогают интерпретировать восприятие."],
 ["2. Системы памяти","Сенсорная память кратковременно удерживает информацию от органов чувств.\n\nРабочая память поддерживает информацию, необходимую для выполнения текущей задачи. Она участвует в чтении, решении задач и понимании сложных предложений.\n\nДолговременная память хранит знания и опыт на длительных временных интервалах. Декларативная память включает эпизодические воспоминания и семантические знания. Недекларативная — навыки и другие формы научения."],
 ["3. Как мы забываем","Забывание может быть связано с недостаточным кодированием, интерференцией, изменением контекста и трудностями извлечения.\n\nПроактивная интерференция возникает, когда ранее усвоенная информация мешает запоминанию новой. Ретроактивная — когда новая информация затрудняет воспроизведение старой.\n\nВоспоминания не всегда являются точной записью прошлого: извлечение может сопровождаться реконструкцией и ошибками."],
-["4. Внимание","Внимание — совокупность процессов отбора и распределения ресурсов обработки информации.\n\nИзбирательное внимание позволяет сосредоточиться на одних стимулах и игнорировать другие. Разделённое внимание связано с попыткой выполнять несколько задач одновременно.\n\nПереключение между сложными задачами часто имеет когнитивную стоимость: человеку требуется время для перенастройки внимания."],
-["5. Мышление и эвристики","Дедуктивное рассуждение позволяет делать выводы из общих правил. Индуктивное строит обобщения на основе отдельных наблюдений.\n\nЭвристики — быстрые стратегии принятия решений. Они экономят усилия, но могут приводить к систематическим ошибкам.\n\nДаниэль Канеман и Амос Тверски исследовали эвристики и систематические ошибки суждений. Эвристика доступности связана с тем, насколько легко примеры приходят в голову."]
+["4. Внимание","Внимание — совокупность процессов отбора и распределения ресурсов обработки информации.\n\nИзбирательное внимание позволяет сосредоточиться на одних стимулах и игнорировать другие. Разделённое внимание связано с распределением ресурсов между задачами, однако многозадачность часто сопровождается потерями эффективности.\n\nУстойчивое внимание необходимо для длительного выполнения деятельности."],
+["5. Мышление и решения","Мышление включает рассуждение, категоризацию, планирование и решение проблем.\n\nЭвристики помогают быстро принимать решения, но могут приводить к систематическим ошибкам. Когнитивные искажения — устойчивые закономерности ошибок мышления, которые изучаются экспериментально."]
 ]},
 {id:"l5",faculty:3,title:"Психология личности",time:"40 минут",visual:"person",sections:[
-["1. Что такое личность","Личность — совокупность относительно устойчивых характеристик, связанных с типичными способами думать, чувствовать и действовать.\n\nЛичностные характеристики не являются неизменными. На них влияют развитие, жизненные обстоятельства, социальная среда и опыт."],
-["2. Большая пятёрка","Модель Big Five описывает личность через пять широких измерений: открытость опыту, добросовестность, экстраверсию, доброжелательность и нейротизм.\n\nЭто не пять типов людей, а измерения, по которым люди различаются в степени выраженности характеристик. Модель широко используется в исследованиях индивидуальных различий."],
-["3. Психодинамические подходы","Психодинамические теории рассматривают влияние бессознательных процессов, внутренних конфликтов и ранних отношений.\n\nКлассическая теория Фрейда исторически значима, но многие её специфические положения трудно проверять современными научными методами. Современные психодинамические модели отличаются от раннего психоанализа."],
-["4. Социально-когнитивная теория","Альберт Бандура подчёркивал роль наблюдательного научения и самоэффективности — убеждения человека в своей способности организовать действия для достижения результата.\n\nВзаимодействие человека, поведения и среды описывается принципом взаимного детерминизма."],
-["5. Личность и культура","Культурная среда влияет на нормы поведения, самоописание и способы выражения эмоций.\n\nНекоторые психологические модели создавались преимущественно на западных выборках. Исследователи проверяют, насколько результаты применимы в других культурных контекстах."]
+["1. Что такое личность","Личность — совокупность относительно устойчивых характеристик, влияющих на типичные способы мышления, переживания и поведения человека.\n\nВ современной психологии личность рассматривают как результат взаимодействия биологических предпосылок, индивидуального опыта и социальной среды."],
+["2. Модель Big Five","Одна из влиятельных моделей описывает личность через пять широких измерений: открытость опыту, добросовестность, экстраверсию, доброжелательность и нейротизм.\n\nЭто измерения, а не пять отдельных типов людей. У каждого человека выраженность каждой черты может быть разной."],
+["3. Темперамент и характер","Темперамент связан с индивидуальными различиями в эмоциональной реактивности и активности. Характер обычно описывает устойчивые способы отношения к себе, другим людям и деятельности.\n\nЭти понятия имеют разные научные традиции и не должны восприниматься как абсолютно независимые части человека."],
+["4. Развитие личности","Личность продолжает изменяться на протяжении жизни. На её развитие влияют возраст, отношения, культура, жизненные события, образование и социальные роли.\n\nУстойчивость черт не означает полной неизменности человека."]
 ]},
 {id:"l6",faculty:4,title:"Эмоции, привязанность и отношения",time:"40 минут",visual:"heart",sections:[
-["1. Природа эмоций","Эмоции включают субъективное переживание, физиологические изменения, оценку ситуации и тенденции к действию.\n\nОни помогают организму оценивать значимые события и готовиться к возможным реакциям. Однако эмоции не всегда дают точную информацию о внешней реальности."],
-["2. Теории эмоций","Теория Джеймса — Ланге связывает эмоциональное переживание с восприятием телесных изменений.\n\nТеория Кэннона — Барда подчёркивает, что эмоциональное переживание и физиологическая реакция могут возникать параллельно.\n\nДвухфакторная теория Шехтера — Зингера предполагает роль физиологического возбуждения и когнитивной интерпретации ситуации."],
-["3. Теория привязанности","Джон Боулби разработал теоретические основы привязанности, подчёркивая значение ранних отношений для безопасности и развития.\n\nМэри Эйнсворт внесла вклад в эмпирическое изучение индивидуальных различий привязанности с помощью процедуры «Незнакомая ситуация».\n\nПаттерны привязанности не следует использовать как простые ярлыки для оценки всей личности взрослого человека."],
-["4. Социальная психология отношений","Межличностные отношения зависят от взаимодействия индивидуальных особенностей, ожиданий, социальных норм и обстоятельств.\n\nСоциальная поддержка может быть связана с благополучием и устойчивостью к стрессу. Важны качество поддержки и соответствие потребностям человека."],
-["5. Эмоциональная регуляция","Эмоциональная регуляция — процессы, с помощью которых человек влияет на возникновение, интенсивность, продолжительность или выражение эмоций.\n\nДжеймс Гросс предложил влиятельную процессуальную модель регуляции эмоций. Когнитивная переоценка и подавление эмоционального выражения могут иметь разные последствия в зависимости от контекста."]
+["1. Что такое эмоции","Эмоции — сложные реакции, включающие субъективное переживание, физиологические изменения, оценку ситуации и тенденции к действию.\n\nЭмоциональная реакция зависит не только от события, но и от того, как человек его интерпретирует."],
+["2. Теории эмоций","Разные теории по-разному описывают отношения между физиологической реакцией и субъективным переживанием.\n\nТеория Джеймса — Ланге подчёркивает роль восприятия телесных изменений. Теория Кэннона — Барда предполагает более параллельное возникновение физиологической реакции и переживания. Двухфакторная теория Шахтера и Зингера выделяет роль физиологического возбуждения и когнитивной интерпретации."],
+["3. Теория привязанности","Джон Боулби разработал теоретические основы привязанности как системы, помогающей ребёнку поддерживать близость с заботящимся взрослым.\n\nМэри Эйнсворт внесла важный вклад в эмпирическое изучение индивидуальных различий привязанности.\n\nРанний опыт отношений может иметь значение для дальнейшего развития, но не определяет всю последующую жизнь человека."],
+["4. Эмоциональная регуляция","Эмоциональная регуляция включает процессы влияния на возникновение, интенсивность, длительность и выражение эмоций.\n\nК стратегиям относятся переоценка ситуации, изменение внимания, решение проблемы и поиск социальной поддержки. Разные стратегии могут быть полезны в разных обстоятельствах."]
 ]},
-{id:"l7",faculty:5,title:"Введение в клиническую психологию",time:"45 минут",visual:"clinical",sections:[
-["1. Предмет клинической психологии","Клиническая психология изучает психологические аспекты психического здоровья, трудностей адаптации, психических расстройств, психологической оценки и помощи.\n\nОна объединяет научные исследования, профессиональную оценку и практические методы поддержки. Клиническая психология пересекается с психиатрией и нейропсихологией, но эти области не являются взаимозаменяемыми."],
-["2. Психопатология и классификация","Психопатология исследует психологические проявления и закономерности психических расстройств.\n\nВ международной практике используются классификационные системы, включая DSM и ICD. Они помогают специалистам описывать клинические состояния и стандартизировать коммуникацию.\n\nДиагноз требует комплексной оценки. Один симптом, отдельный тест или описание в интернете не позволяют достоверно определить расстройство."],
-["3. Биопсихосоциальная модель","Биопсихосоциальная модель рассматривает здоровье и расстройства как результат взаимодействия биологических, психологических и социальных факторов.\n\nБиологические факторы могут включать наследственность и особенности нервной системы. Психологические — когнитивные схемы и эмоциональную регуляцию. Социальные — отношения, условия жизни и стресс."],
-["4. Тревожные и депрессивные состояния","Тревожные расстройства могут включать чрезмерную тревогу, избегание, физиологическое возбуждение и трудности контроля беспокойства.\n\nДепрессивные расстройства могут сопровождаться стойким снижением настроения или интереса, изменениями сна, энергии, концентрации и самооценки.\n\nСимптомы и их влияние на повседневную жизнь оцениваются специалистом в контексте полной клинической картины."],
-["5. Психологическая оценка","Клиническая оценка может включать интервью, анализ истории жизни, наблюдение, стандартизированные опросники и оценку функционирования.\n\nКачественный инструмент должен обладать подходящими психометрическими характеристиками и использоваться в пределах своей области применения."]
+{id:"l7",faculty:5,title:"Введение в клиническую психологию",time:"50 минут",visual:"clinical",sections:[
+["1. Предмет клинической психологии","Клиническая психология изучает психологические аспекты психического здоровья, трудностей адаптации, эмоциональных и поведенческих проблем.\n\nОна включает оценку состояния, психологическую помощь, исследовательскую деятельность и профилактику."],
+["2. Биопсихосоциальная модель","Психические трудности нельзя свести к одному фактору. В их развитии могут участвовать биологические особенности, психологический опыт и социальные условия.\n\nБиопсихосоциальная модель помогает рассматривать взаимодействие этих уровней, не сводя объяснение к одной причине."],
+["3. Психологическая оценка","Оценка может включать клиническое интервью, стандартизированные опросники, наблюдение и анализ истории трудностей.\n\nИнструменты должны обладать достаточной надёжностью и валидностью. Результат теста сам по себе не заменяет комплексную профессиональную оценку."],
+["4. Психопатология","Психопатология изучает проявления, течение и возможные механизмы психических расстройств.\n\nДиагностические классификации помогают специалистам использовать общий язык, но не описывают всю индивидуальность человека.\n\nПсихические расстройства имеют сложную природу и требуют внимательного отношения без стигматизации."]
 ]},
 {id:"l8",faculty:6,title:"Основы психотерапии",time:"45 минут",visual:"therapy",sections:[
-["1. Что такое психотерапия","Психотерапия — форма профессиональной помощи, использующая психологические методы для работы с эмоциональными трудностями, поведением, мышлением и отношениями.\n\nСуществуют разные терапевтические школы. Они отличаются теоретическими моделями, техникой работы и способами объяснения психологических проблем."],
-["2. Когнитивно-поведенческая терапия","КПТ исследует взаимосвязи мыслей, эмоций, физиологических реакций и поведения.\n\nРабота может включать выявление автоматических мыслей, проверку убеждений, поведенческие эксперименты и постепенное изменение избегающего поведения.\n\nКПТ — не просто «позитивное мышление»: она предполагает систематическую работу с интерпретациями и поведением."],
-["3. Психодинамическая терапия","Психодинамические подходы исследуют повторяющиеся эмоциональные и межличностные паттерны, внутренние конфликты и влияние раннего опыта.\n\nТерапевтические отношения могут использоваться для понимания привычных способов взаимодействия и эмоциональных реакций."],
-["4. Гуманистические подходы","Карл Роджерс предложил клиент-центрированную терапию, основанную на эмпатическом понимании, конгруэнтности и безусловном позитивном отношении.\n\nВ этой традиции особое значение имеет качество терапевтического контакта и способность человека исследовать собственный опыт."],
-["5. Системная терапия","Системные подходы рассматривают трудности человека в контексте отношений и взаимодействий между членами семьи или других социальных систем.\n\nИсследуются циклы взаимодействия, коммуникация, роли и границы."]
+["1. Что такое психотерапия","Психотерапия — профессиональная форма психологической помощи, основанная на психологических теориях и методах.\n\nОна может быть направлена на снижение симптомов, развитие навыков, изменение поведения, улучшение отношений и повышение качества жизни."],
+["2. Когнитивно-поведенческая терапия","КПТ исследует взаимосвязи мыслей, эмоций и поведения. В работе могут использоваться когнитивная переоценка, поведенческие эксперименты и постепенное изменение избегания.\n\nКонкретные методы зависят от проблемы и индивидуального плана работы."],
+["3. Психодинамический подход","Психодинамические подходы обращают внимание на внутренние конфликты, повторяющиеся отношения и процессы, которые не всегда осознаются человеком.\n\nСовременные психодинамические методы отличаются от классического психоанализа и имеют разные исследовательские основания."],
+["4. Гуманистический подход","Гуманистические направления подчёркивают субъективный опыт, личностный смысл и отношения между клиентом и терапевтом.\n\nКарл Роджерс выделял эмпатию, конгруэнтность и безусловное позитивное принятие как важные условия терапевтических отношений."],
+["5. Доказательная практика","Доказательная практика объединяет лучшие доступные научные данные, профессиональную экспертизу и особенности, ценности и предпочтения конкретного человека.\n\nНи один метод не является универсальным для всех ситуаций."]
 ]},
-{id:"l9",faculty:7,title:"Введение в психиатрию и психофармакологию",time:"45 минут",visual:"medicine",sections:[
-["1. Предмет психиатрии","Психиатрия — медицинская специальность, занимающаяся оценкой, диагностикой, лечением и профилактикой психических расстройств.\n\nПсихиатры имеют медицинское образование и могут применять медицинские методы лечения, включая фармакотерапию. Психология и психиатрия взаимодействуют, но различаются по профессиональной подготовке и компетенциям."],
+{id:"l9",faculty:7,title:"Психиатрия и психофармакология",time:"50 минут",visual:"medicine",sections:[
+["1. Психиатрия","Психиатрия — медицинская специальность, связанная с оценкой, диагностикой, лечением и профилактикой психических расстройств.\n\nПсихиатр учитывает симптомы, их длительность, влияние на повседневную жизнь, медицинские факторы и контекст человека."],
 ["2. Биологические и психологические факторы","Психические расстройства нельзя свести к одному нейромедиатору или одной области мозга.\n\nВ развитии и течении состояний могут участвовать генетические особенности, физиологические процессы, психологический опыт, социальная среда и стресс."],
 ["3. Основы психофармакологии","Психофармакология изучает влияние лекарственных препаратов на нервную систему, психические процессы и поведение.\n\nПрепараты могут взаимодействовать с рецепторами, транспортёрами и другими молекулярными мишенями. Их действие зависит от фармакокинетики, фармакодинамики и особенностей организма.\n\nУпрощённая идея о том, что отдельное расстройство вызывается исключительно недостатком одного нейромедиатора, не отражает современной сложности нейробиологии."],
 ["4. Группы препаратов","В психиатрии используются разные классы лекарственных средств, включая антидепрессанты, антипсихотические препараты, стабилизаторы настроения и анксиолитические средства.\n\nЭти группы различаются по механизмам действия, показаниям, рискам и профилю побочных эффектов. Выбор препарата, дозировки и изменение схемы лечения относятся к компетенции медицинского специалиста."],
@@ -367,55 +444,75 @@ const lessons=[
 ];
 
 function diagram(type){
-const common=`<svg viewBox="0 0 650 240" xmlns="http://www.w3.org/2000/svg"><rect width="650" height="240" fill="#282321"/><g font-family="Arial" fill="#eee7dc" font-size="13" text-anchor="middle">`;
-const close=`</g></svg>`;
 let s="";
 if(type==="brain")s=`
-<g stroke="#bd9b65" fill="none" stroke-width="2">
 <path d="M325 38 C275 5 205 35 215 90 C170 110 195 165 235 166 C245 210 295 208 325 180 C355 208 405 210 415 166 C455 165 480 110 435 90 C445 35 375 5 325 38Z"/>
-<path d="M325 38 V180 M240 65 Q280 100 315 75 M410 65 Q370 100 335 75 M220 120 Q270 105 315 130 M430 120 Q380 105 335 130 M270 170 Q300 140 320 180 M380 170 Q350 140 330 180"/>
-</g>
-<g fill="#bd9b65"><circle cx="275" cy="85" r="4"/><circle cx="375" cy="85" r="4"/><circle cx="325" cy="145" r="4"/></g>
-<g stroke="#bd9b65" fill="none"><path d="M275 85 L125 45 M375 85 L525 45 M325 145 L325 215"/></g>
-<text x="110" y="34">Кора мозга</text><text x="540" y="34">Полушария</text><text x="325" y="232">Глубинные структуры</text>`;
+<path d="M325 38 V180 M240 65 Q280 100 315 75 M410 65 Q370 100 335 75 M220 120 Q270 105 315 130 M430 120 Q380 105 335 130 M270 170 Q300 140 320 180 M380 170 Q350 140 330 180"/>`;
 if(type==="mind")s=`
-<g stroke="#bd9b65" fill="none" stroke-width="1.5"><rect x="25" y="75" width="175" height="85" rx="8"/><rect x="237" y="75" width="175" height="85" rx="8"/><rect x="450" y="75" width="175" height="85" rx="8"/><path d="M200 117 H237 M225 108 L237 117 L225 126 M412 117 H450 M438 108 L450 117 L438 126"/></g>
-<text x="112" y="108">Сенсорная</text><text x="112" y="130">память</text><text x="324" y="108">Рабочая</text><text x="324" y="130">память</text><text x="537" y="108">Долговременная</text><text x="537" y="130">память</text>
-<text x="325" y="200" fill="#bd9b65">Кодирование → хранение → извлечение</text>`;
+<rect x="25" y="75" width="175" height="85" rx="8"/><rect x="237" y="75" width="175" height="85" rx="8"/><rect x="450" y="75" width="175" height="85" rx="8"/>
+<path d="M200 117 H237 M225 108 L237 117 L225 126 M412 117 H450 M438 108 L450 117 L438 126"/>
+<text x="112" y="108">Сенсорная память</text><text x="324" y="108">Рабочая память</text><text x="537" y="108">Долговременная</text>`;
 if(type==="person")s=`
-<g stroke="#bd9b65" fill="none" stroke-width="1.5"><circle cx="325" cy="120" r="85"/><path d="M325 35 V205 M240 120 H410 M265 60 L385 180 M385 60 L265 180"/></g>
-<g fill="#bd9b65"><circle cx="325" cy="35" r="5"/><circle cx="410" cy="120" r="5"/><circle cx="325" cy="205" r="5"/><circle cx="240" cy="120" r="5"/></g>
-<text x="325" y="16">Открытость</text><text x="510" y="124">Экстраверсия</text><text x="325" y="232">Добросовестность</text><text x="115" y="124">Доброжелательность</text><text x="325" y="116" fill="#bd9b65">Big Five</text>`;
+<circle cx="325" cy="120" r="85"/><path d="M325 35 V205 M240 120 H410 M265 60 L385 180 M385 60 L265 180"/>
+<circle cx="325" cy="35" r="5"/><circle cx="410" cy="120" r="5"/><circle cx="325" cy="205" r="5"/><circle cx="240" cy="120" r="5"/>
+<text x="325" y="16">Открытость</text><text x="510" y="124">Экстраверсия</text><text x="325" y="232">Добросовестность</text>`;
 if(type==="heart")s=`
-<g stroke="#bd9b65" fill="none" stroke-width="2"><path d="M325 170 C290 140 210 90 235 55 C260 20 305 45 325 70 C345 45 390 20 415 55 C440 90 360 140 325 170Z"/><path d="M100 120 H220 L260 95 L295 135 L325 100 L355 135 L390 105 L430 120 H550"/></g>
-<text x="325" y="207" fill="#bd9b65">Эмоциональная реакция</text>`;
+<path d="M325 170 C290 140 210 90 235 55 C260 20 305 45 325 70 C345 45 390 20 415 55 C440 90 360 140 325 170Z"/>
+<path d="M100 120 H220 L260 95 L295 135 L325 100 L355 135 L390 105 L430 120 H550"/>
+<text x="325" y="207">Эмоциональная реакция</text>`;
 if(type==="clinical")s=`
-<g stroke="#bd9b65" fill="none" stroke-width="1.5"><circle cx="325" cy="115" r="50"/><circle cx="210" cy="115" r="35"/><circle cx="440" cy="115" r="35"/><path d="M245 115 H275 M375 115 H405"/></g>
-<text x="210" y="120">Био</text><text x="325" y="120">Человек</text><text x="440" y="120">Социум</text><text x="325" y="200" fill="#bd9b65">Биопсихосоциальная модель</text>`;
+<circle cx="325" cy="115" r="50"/><circle cx="210" cy="115" r="35"/><circle cx="440" cy="115" r="35"/><path d="M245 115 H275 M375 115 H405"/>
+<text x="210" y="120">Био</text><text x="325" y="120">Человек</text><text x="440" y="120">Социум</text><text x="325" y="200">Биопсихосоциальная модель</text>`;
 if(type==="therapy")s=`
-<g stroke="#bd9b65" fill="none" stroke-width="2"><rect x="55" y="70" width="150" height="90" rx="8"/><rect x="250" y="70" width="150" height="90" rx="8"/><rect x="445" y="70" width="150" height="90" rx="8"/><path d="M205 115 H250 M400 115 H445"/></g>
-<text x="130" y="105">Мысли</text><text x="130" y="130">Интерпретации</text><text x="325" y="105">Эмоции</text><text x="325" y="130">Переживания</text><text x="520" y="105">Поведение</text><text x="520" y="130">Действия</text><text x="325" y="205" fill="#bd9b65">Когнитивно-поведенческая модель</text>`;
+<rect x="55" y="70" width="150" height="90" rx="8"/><rect x="250" y="70" width="150" height="90" rx="8"/><rect x="445" y="70" width="150" height="90" rx="8"/>
+<path d="M205 115 H250 M400 115 H445"/>
+<text x="130" y="105">Мысли</text><text x="325" y="105">Эмоции</text><text x="520" y="105">Поведение</text>
+<text x="325" y="205">Когнитивно-поведенческая модель</text>`;
 if(type==="medicine")s=`
-<g stroke="#bd9b65" fill="none" stroke-width="2"><rect x="260" y="35" width="130" height="65" rx="20"/><path d="M325 100 V130 M180 130 H470 M180 130 V160 M325 130 V160 M470 130 V160"/><rect x="120" y="160" width="120" height="40" rx="6"/><rect x="265" y="160" width="120" height="40" rx="6"/><rect x="410" y="160" width="120" height="40" rx="6"/></g>
-<text x="325" y="75">Нервная система</text><text x="180" y="185">Рецепторы</text><text x="325" y="185">Передача сигнала</text><text x="470" y="185">Эффекты</text>`;
+<rect x="260" y="35" width="130" height="65" rx="20"/><path d="M325 100 V130 M180 130 H470 M180 130 V160 M325 130 V160 M470 130 V160"/>
+<rect x="120" y="160" width="120" height="40" rx="6"/><rect x="265" y="160" width="120" height="40" rx="6"/><rect x="410" y="160" width="120" height="40" rx="6"/>
+<text x="325" y="75">Нервная система</text><text x="180" y="185">Рецепторы</text><text x="325" y="185">Передача</text><text x="470" y="185">Эффекты</text>`;
 if(type==="book")s=`
-<g stroke="#bd9b65" fill="none" stroke-width="2"><path d="M325 45 Q245 20 130 55 V175 Q235 140 325 175 Q415 140 520 175 V55 Q405 20 325 45Z"/><path d="M325 45 V175 M155 75 Q230 60 290 80 M155 100 Q230 85 290 105 M360 80 Q420 60 495 75 M360 105 Q420 85 495 100"/></g>
-<text x="325" y="210" fill="#bd9b65">Наблюдение · гипотеза · эксперимент</text>`;
-return common+s+close;
+<path d="M325 45 Q245 20 130 55 V175 Q235 140 325 175 Q415 140 520 175 V55 Q405 20 325 45Z"/>
+<path d="M325 45 V175 M155 75 Q230 60 290 80 M155 100 Q230 85 290 105 M360 80 Q420 60 495 75 M360 105 Q420 85 495 100"/>
+<text x="325" y="210">Наблюдение · гипотеза · эксперимент</text>`;
+return `<svg viewBox="0 0 650 240" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="glow"><stop stop-color="#a44dff" stop-opacity=".25"/><stop offset="1" stop-color="#090714" stop-opacity="0"/></radialGradient></defs>
+<rect width="650" height="240" fill="url(#glow)"/>
+<g stroke="#c18aff" fill="none" stroke-width="2">${s}</g>
+<g fill="#f1e7ff" font-family="Arial" font-size="12" text-anchor="middle"></g>
+</svg>`;
 }
+
+let completed=[];
+try{
+const saved=JSON.parse(localStorage.getItem("pa_visual_completed")||"[]");
+if(Array.isArray(saved))completed=saved;
+}catch(e){completed=[]}
 
 function renderFaculties(){
 document.getElementById("facultyGrid").innerHTML=faculties.map((f,i)=>{
 const ls=lessons.filter(l=>l.faculty===i);
 const done=ls.filter(l=>completed.includes(l.id)).length;
-return `<div class="card"><div class="card-art">${art(f[2])}</div><div class="card-info"><div class="number">0${i+1} / 08</div><h3>${f[0]}</h3><p>${f[1]}</p><p>${done}/${ls.length} лекций пройдено</p><button onclick="showFaculty(${i})">ОТКРЫТЬ ФАКУЛЬТЕТ →</button></div></div>`;
+return `<div class="card" onclick="showFaculty(${i})">
+<div class="card-art"><img src="${f[3]}" alt="${f[0]}" loading="lazy"></div>
+<div class="card-info">
+<div class="number">0${i+1} / 08</div>
+<h3>${f[0]}</h3><p>${f[1]}</p>
+<p>${done}/${ls.length} лекций пройдено</p>
+<button>ОТКРЫТЬ ФАКУЛЬТЕТ →</button>
+</div></div>`;
 }).join("");
 }
 
 function renderLessons(){
 document.getElementById("lessonList").innerHTML=faculties.map((f,i)=>{
 const ls=lessons.filter(l=>l.faculty===i);
-return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="eyebrow">0${i+1} · ${f[0]}</div>${ls.map(l=>`<div class="lesson-row"><div><strong>${l.title}</strong><small>${l.sections.length} разделов · ${l.time}</small></div><button class="small-btn ${completed.includes(l.id)?"done":""}" onclick="openLesson('${l.id}')">${completed.includes(l.id)?"Пройдено ✓":"Читать →"}</button></div>`).join("")}</div>`;
+return `<div style="padding:12px 0;border-bottom:1px solid var(--line)">
+<div class="eyebrow">0${i+1} · ${f[0]}</div>
+${ls.map(l=>`<div class="lesson-row"><div><strong>${l.title}</strong><small>${l.sections.length} разделов · ${l.time}</small></div>
+<button class="small-btn ${completed.includes(l.id)?"done":""}" onclick="openLesson('${l.id}')">${completed.includes(l.id)?"Пройдено ✓":"Читать →"}</button></div>`).join("")}
+</div>`;
 }).join("");
 updateProgress();
 }
@@ -433,11 +530,45 @@ if(!l)return;
 currentLesson=id;
 document.getElementById("readerFaculty").textContent="Факультет 0"+(l.faculty+1)+" · "+faculties[l.faculty][0];
 document.getElementById("readerTitle").textContent=l.title;
+
+const photoMarkup=(src,title,caption,index)=>`
+<figure class="lesson-photo">
+<img src="${src}" alt="${title}" loading="lazy">
+<figcaption>
+<span class="photo-index">NEUROSCIENCE VISUAL · 0${index}</span>
+<strong>${title}</strong>${caption}
+</figcaption>
+</figure>`;
+
+const sectionMarkup=l.sections.map((section,index)=>{
+const paragraphs=section[1].split(/\n\n/).map(p=>`<p>${p}</p>`).join("");
+let media="";
+if((index+1)%2===0){
+let src,title,caption;
+if(["brain","clinical","medicine"].includes(l.visual)){
+src=brainPhoto;title="Мозг в фиолетовом свечении";
+caption="Визуальный образ нейробиологии: мозг как сложная система взаимосвязанных структур.";
+}else if(l.visual==="mind"||l.visual==="therapy"){
+src=neuronPhoto;title="Нейронные связи";
+caption="Нейронные сети передают сигналы и формируют основу многих психических процессов.";
+}else{
+src=abstractPhoto;title="Нейронная сеть";
+caption="Связи между нервными клетками участвуют в обработке информации и формировании опыта.";
+}
+media=photoMarkup(src,title,caption,index+1);
+}
+return `<h3>${section[0]}</h3>${paragraphs}${media}`;
+}).join("");
+
 document.getElementById("readerContent").innerHTML=
-`<div class="visual-box">${diagram(l.visual)}<div class="visual-caption">Иллюстративная учебная схема · ${l.title}</div></div>`+
-l.sections.map(s=>`<h3>${s[0]}</h3><p>${s[1].replace(/\n\n/g,"</p><p>")}</p>`).join("")+
-`<div class="callout"><strong>Вопрос для самостоятельного размышления</strong><br>Объясни главную идею лекции своими словами. Приведи пример и подумай, какие ограничения есть у изученной теории.</div>
+`<div class="visual-box">${diagram(l.visual)}
+<div class="visual-caption">Учебная схема · ${l.title}</div></div>
+<p class="reader-intro">Изучай материал последовательно: ключевые понятия, объяснения и визуальные образы собраны в одном учебном пространстве.</p>
+${sectionMarkup}
+<div class="callout"><strong>Вопрос для самостоятельного размышления</strong><br>
+Объясни главную идею лекции своими словами. Приведи пример и подумай, какие ограничения есть у изученной теории.</div>
 <p class="muted">Попробуй воспроизвести схему по памяти и объяснить, что означает каждый её элемент.</p>`;
+
 document.getElementById("completeButton").textContent=completed.includes(id)?"Лекция пройдена ✓":"Отметить лекцию как пройденную ✓";
 document.getElementById("reader").style.display="block";
 document.getElementById("reader").scrollIntoView({behavior:"smooth",block:"start"});
@@ -496,7 +627,9 @@ const terms=[
 function renderTerms(){
 const q=document.getElementById("termSearch").value.toLowerCase().trim();
 const filtered=terms.filter(t=>t.join(" ").toLowerCase().includes(q));
-document.getElementById("termList").innerHTML=filtered.map(t=>`<div class="term"><strong>${t[0]}</strong><em>${t[1]}</em><small>${t[2]}</small></div>`).join("")||"<p class='muted'>Термин не найден.</p>";
+document.getElementById("termList").innerHTML=filtered.map(t=>
+`<div class="term"><strong>${t[0]}</strong><em>${t[1]}</em><small>${t[2]}</small></div>`
+).join("")||"<p class='muted'>Термин не найден.</p>";
 }
 
 const quiz=[
@@ -516,9 +649,12 @@ let answers={};
 
 function renderQuiz(){
 document.getElementById("quizContent").innerHTML=quiz.map((q,i)=>`
-<div class="quiz-question"><div class="eyebrow">Вопрос ${i+1} / ${quiz.length}</div><p><strong>${q.q}</strong></p>
+<div class="quiz-question">
+<div class="eyebrow">Вопрос ${i+1} / ${quiz.length}</div>
+<p><strong>${q.q}</strong></p>
 ${q.a.map((a,j)=>`<button class="answer ${answers[i]===j?(j===q.c?"correct":"wrong"):""}" onclick="answerQuiz(${i},${j})">${String.fromCharCode(65+j)}. ${a}</button>`).join("")}
-<div class="explanation" style="${answers[i]!==undefined?"display:block":""}">${q.w}</div></div>`).join("");
+<div class="explanation" style="${answers[i]!==undefined?"display:block":""}">${q.w}</div>
+</div>`).join("");
 if(Object.keys(answers).length===quiz.length){
 const score=quiz.filter((q,i)=>answers[i]===q.c).length;
 document.getElementById("quizResult").textContent=`Результат: ${score} из ${quiz.length}. ${score>=8?"Отличная работа!":score>=5?"Хорошее начало. Повтори темы, где были ошибки.":"Рекомендуем вернуться к лекциям и попробовать снова."}`;
